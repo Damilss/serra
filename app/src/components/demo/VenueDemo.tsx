@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Venue demo (/demo): the live-demo view for three Serranodes on a taped triangle. A call is located
 // by loudness trilateration (lib/venue.ts) and drawn on a floor plan of the triangle.
 //

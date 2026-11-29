@@ -1,3 +1,6 @@
-"""Serra base station: decodes Serranet BLE advertisements into an event stream."""
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
 
-__version__ = "0.2.0"
+"""Serra base station: decodes Serranet packets into an event stream."""
+
+__version__ = "0.3.0"

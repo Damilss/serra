@@ -1,10 +1,16 @@
 # Serra base station (decoder)
 
-The base station is the **decoder**. It runs on the Raspberry Pi 5, listens to the Serranet over BLE, decodes and deduplicates Serranet packets, and streams them as JSON to the demo laptop over a USB cable. The app (local Supabase and the dashboard, in `app/`) runs on the laptop and does everything after decoding.
+The base station is the **decoder**. It runs on a Raspberry Pi 5, receives Serranet packets from the sensor nodes, decodes and deduplicates them, and streams them as JSON to the laptop over a USB cable. The app (local Supabase and the dashboard, in `app/`) runs on the laptop and does everything after decoding.
 
-Python 3.13, [bleak](https://github.com/hbldh/bleak) and [aiohttp](https://docs.aiohttp.org), managed with [uv](https://docs.astral.sh/uv/).
+Python 3.13 and [aiohttp](https://docs.aiohttp.org), managed with [uv](https://docs.astral.sh/uv/).
 
-**Status:** decoder and server built. `serra-base --source ble|sim` scans (or simulates), decodes and deduplicates, serves the events over SSE on `GET /events` with status on `GET /health`, and also prints one JSON event per line to stdout, with counters on stderr. Replay (`--source replay`) is not built yet. This README is the contract `app/` codes against.
+**Status:**
+
+- **BLE removed.** The BLE scanner from the first prototype is gone, along with the `bleak` dependency, `--company-id` and `company_id` in `/health`.
+- **LoRa receive planned, not started.** Nodes will reach the base station over LoRa, received through an SPI LoRa HAT on the Pi. **The module is not chosen yet** (TBD). The planned design is in [Planned: LoRa source](#planned-lora-source).
+- **Runs today with `--source sim` only.** Decode, dedup, the `/events` SSE stream, `/health`, `--record` and the source-retry loop all work and are tested against the simulator. There is no radio source, so the Pi's systemd unit is **not deployable** until the LoRa source exists (see [Pi setup](#pi-setup)).
+
+This README is the contract `app/` codes against.
 
 ---
 
@@ -14,31 +20,32 @@ Python 3.13, [bleak](https://github.com/hbldh/bleak) and [aiohttp](https://docs.
 2. [What runs where](#what-runs-where)
 3. [Repository layout](#repository-layout)
 4. [Input: Serranet packets](#input-serranet-packets)
-5. [Output: event stream](#output-event-stream)
-6. [Running it](#running-it)
-7. [Pi setup](#pi-setup-once)
-8. [Gotchas](#gotchas)
-9. [Development](#development)
-10. [Open items](#open-items)
+5. [Planned: LoRa source](#planned-lora-source)
+6. [Output: event stream](#output-event-stream)
+7. [Running it](#running-it)
+8. [Pi setup](#pi-setup)
+9. [Gotchas](#gotchas)
+10. [Development](#development)
+11. [Open items](#open-items)
 
 ---
 
 ## Data flow
 
 ```
-  Field             Raspberry Pi 5 (serra-base)                   Demo laptop (app/)
+  Field                Raspberry Pi 5 (serra-base)                        Laptop (app/)
 
-  Serranodes ─BLE─▶ scan ─▶ decode ─▶ dedup ─▶ /events ══USB-C══▶ ingest ─▶ Supabase ─▶ dashboard
-  (Pico 2 W)         │                          (SSE)  10.12.194.1                  (Realtime)
-                     └─▶ recorder ─▶ captures/*.ndjson
+  sensor nodes ─LoRa─▶ SPI HAT ─▶ decode ─▶ dedup ─▶ /events ══USB-C══▶ ingest ─▶ Supabase ─▶ dashboard
+  (STM32U575)  (planned) │                              (SSE)  10.12.194.1                (Realtime)
+                         └─▶ recorder ─▶ captures/*.ndjson
 ```
 
-Inside `serra-base`, every source produces the same raw advertisements, so the rest of the pipeline can't tell a real radio from a simulation or a recording:
+Inside `serra-base`, every source produces the same raw packets, so the rest of the pipeline can't tell a real radio from a simulation or a recording:
 
 ```
-sources/ble.py    ─┐
-sources/sim.py    ─┼─▶ raw advert ─┬─▶ protocol.decode() ─▶ dedup ─▶ events ─▶ server (/events, /health)
-sources/replay.py ─┘               └─▶ recorder (--record) ─▶ captures/*.ndjson
+sources/lora.py   ─┐  (planned)
+sources/sim.py    ─┼─▶ raw packet ─┬─▶ protocol.decode() ─▶ dedup ─▶ events ─▶ server (/events, /health)
+sources/replay.py ─┘  (planned)    └─▶ recorder (--record) ─▶ captures/*.ndjson
 ```
 
 ### The USB link
@@ -51,9 +58,8 @@ The laptop pulls events from the Pi; the Pi doesn't push into Supabase.
 
 - **Fixed address.** The Pi is always `10.12.194.1`. The laptop's address on the link comes from DHCP.
 - **Secrets stay on the laptop.** The Supabase `service_role` key never leaves it.
-- **No Supabase dependency here.** `app/` can be built against `--source sim` today, with no Pi and no Picos.
+- **No Supabase dependency here.** `app/` can be built against `--source sim` today, with no Pi and no sensor nodes.
 - **Survives cable blips.** SSE clients reconnect on their own and resume with `Last-Event-ID`.
-- **Stage fallback.** bleak also runs on macOS. If the Pi dies, run `serra-base` on the laptop and point the ingest at `localhost`.
 
 ---
 
@@ -61,10 +67,10 @@ The laptop pulls events from the Pi; the Pi doesn't push into Supabase.
 
 | Step | Where | Why there |
 |---|---|---|
-| BLE scan, filter on company ID `0xFFFF` | Pi | The Pi is the radio |
+| Receive LoRa packets (planned) | Pi | The Pi carries the LoRa HAT |
 | Decode bytes into fields | Pi | `protocol.py` is the Python side of the wire format |
 | Drop repeats by `(src, msg_id)` | Pi | The same alert arrives via several paths |
-| Record raw advertisements | Pi | Replay later; backup if the radio misbehaves at the venue |
+| Record raw packets | Pi | Replay later; a backup if the radio misbehaves in the field |
 | Stamp wall-clock time | Laptop | The Pi's clock isn't reliable here (see [Gotchas](#gotchas)) |
 | Group alerts into events (~2 s window) | Laptop (`app/`) | It owns the `alerts` and `alert_readings` rows |
 | Estimate location (loudness-weighted) | Laptop (`app/`) | Needs node positions, which live in Supabase |
@@ -76,8 +82,8 @@ The laptop pulls events from the Pi; the Pi doesn't push into Supabase.
 
 ```
 base-station/
-├── README.md               # this file: plan, data flow, the event contract
-├── pyproject.toml          # uv project: bleak, aiohttp · dev: ruff, pytest · script: serra-base
+├── README.md               # this file: data flow, the event contract, the planned LoRa source
+├── pyproject.toml          # uv project: aiohttp · dev: ruff, pytest · script: serra-base
 ├── uv.lock                 # committed, with pyproject.toml
 ├── .python-version         # 3.13 (Raspberry Pi OS Trixie)
 ├── src/serra_base/         # import name serra_base; the command is serra-base
@@ -87,33 +93,31 @@ base-station/
 │   ├── dedup.py            # recently-seen cache keyed on (src, msg_id), expires after 60 s unheard
 │   ├── events.py           # decoded packet -> JSON event (the Pi <-> laptop contract)
 │   ├── server.py           # aiohttp: GET /events (SSE), GET /health
-│   ├── recorder.py         # appends raw advertisements to NDJSON (feeds replay)
+│   ├── recorder.py         # appends raw packets to NDJSON (feeds replay)
 │   └── sources/
-│       ├── __init__.py     # Source interface: async iterator of raw advertisements
-│       ├── ble.py          # bleak scanner, keeps manufacturer data under company 0xFFFF
+│       ├── __init__.py     # Source interface: async iterator of raw packets (`Advert`)
 │       ├── sim.py          # fake mesh (placeholder node IDs until app/supabase/seed.sql exists)
-│       └── replay.py       # replays a recorded capture with its original timing
+│       └── replay.py       # empty: planned replay of a recorded capture with its original timing
 ├── tests/
 │   ├── vectors.json        # golden packets: hex bytes + expected fields
 │   ├── test_protocol.py    # decode the vectors, reject bad magic / short packets, constants match packet.h
 │   ├── test_dedup.py       # repeats dropped, entries expire
 │   ├── test_events.py      # packet -> event JSON
-│   ├── test_ble.py         # BLE source with a fake scanner: repeat throttle, scanner state
 │   ├── test_server.py      # /events framing, resume, slow clients; /health
 │   └── test_cli.py         # a failed source is retried without ending the run
-├── captures/               # recorded sessions; not committed, except one small sample
+├── captures/               # recorded sessions; not committed (.gitignore allows one small sample.ndjson; none yet)
 └── deploy/
-    ├── setup-pi.sh         # one-time Pi setup: uv sync, bluetooth group, installs and starts the unit; --uninstall removes it
-    └── serra-base.service  # systemd unit template: start on boot, restart on crash
+    ├── setup-pi.sh         # one-time Pi setup: uv sync, installs and starts the unit; --uninstall removes it
+    └── serra-base.service  # systemd unit template (ExecStart commented out until the LoRa source exists)
 ```
 
 ---
 
 ## Input: Serranet packets
 
-Source of truth: the root README's [Mesh protocol (Serranet)](../README.md#mesh-protocol-serranet). `protocol.py` mirrors it, and changes follow the [packet format contract](../CONTRIBUTING.md#the-packet-format-is-a-contract): firmware, base station, README and the Supabase migration change in the same PR.
+Source of truth: the root README's [Mesh protocol (Serranet)](../README.md#mesh-protocol-serranet). `protocol.py` mirrors `firmware/mesh/packet.h`, and changes follow the [packet format contract](../CONTRIBUTING.md#the-packet-format-is-a-contract): firmware, base station, README and the Supabase migration change in the same PR.
 
-Each Serranet packet is one legacy BLE advertisement carrying manufacturer-specific data under the testing company ID `0xFFFF`. bleak returns that data with the company ID already removed (`advertisement_data.manufacturer_data[0xFFFF]`), so decoding starts at the magic byte. Everything is little-endian.
+A source hands `protocol.decode()` the raw bytes of one Serranet packet, starting at the magic byte. Everything is little-endian. An `ALERT` packet is 18 bytes (9-byte header + 9-byte payload).
 
 **Header**, `struct` format `<BHHHBB`, 9 bytes:
 
@@ -143,14 +147,54 @@ Each Serranet packet is one legacy BLE advertisement carrying manufacturer-speci
 | Constant | Value | Firmware twin |
 |---|---|---|
 | `MAGIC` | `0x5E` | `MESH_MAGIC` |
-| `COMPANY_ID`, `DST_BROADCAST` | `0xFFFF`, `0xFFFF` | `MESH_COMPANY_ID`, `MESH_DST_BROADCAST` |
+| `DST_BROADCAST` | `0xFFFF` | `MESH_DST_BROADCAST` |
 | `TYPE_ALERT`, `TYPE_HEARTBEAT` | `1`, `2` | `MESH_TYPE_ALERT`, `MESH_TYPE_HEARTBEAT` |
-| `TTL_INITIAL` | `4` | `MESH_TTL_DEFAULT`: every packet starts with it, so `hops = 4 - ttl` (the Supabase schema assumes the same). Still tunable for the demo layout; change both sides together |
+| `TTL_INITIAL` | `4` | `MESH_TTL_DEFAULT`: every packet starts with it, so `hops = 4 - ttl` (the Supabase schema assumes the same). Change both sides together |
 | `CLASS_WHISTLE`, `CLASS_SCREAM`, `CLASS_HELP` | `1`, `2`, `3` | same names |
 
 **Dropped before decoding:** wrong magic, too short for the header or the payload, unknown `type`. Each case has its own counter in `/health`, and `--record` keeps the raw bytes, so nothing is lost while the firmware is changing.
 
-**Dedup:** the first copy of each `(src, msg_id)` wins; later copies are dropped and counted. An entry expires once 60 seconds pass without a copy of it, the same window the nodes use, so a node that reboots and reuses a `msg_id` still gets through after a minute of quiet. Every copy restarts the 60 s, so a packet that stays on air is dropped for as long as it is heard, not re-emitted every minute. Before dedup, the BLE source also skips an advert whose bytes are identical to the last one from the same address (see [Gotchas](#gotchas)).
+**Dedup:** the first copy of each `(src, msg_id)` wins; later copies are dropped and counted. An entry expires once 60 seconds pass without a copy of it, the same window the nodes use, so a node that reboots and reuses a `msg_id` still gets through after a minute of quiet. Every copy restarts the 60 s, so a packet that stays on air is dropped for as long as it is heard, not re-emitted every minute.
+
+---
+
+## Planned: LoRa source
+
+**Status: not started.** Nothing below exists in code yet. The LoRa module (and so its chip, driver and pinout) is **TBD**; this section fixes the shape so the rest of the pipeline doesn't have to change when it lands.
+
+**Hardware:** an SPI LoRa HAT on the Pi 5's 40-pin header. SPI via `/dev/spidev0.*`; the chip's reset and DIO/IRQ lines via `/dev/gpiochip*`.
+
+**Shape:** a new `sources/lora.py` exposing `--source lora`, built in two layers so the source can be tested without a radio:
+
+```python
+class LoRaDriver(Protocol):
+    """Talks to one LoRa transceiver. One implementation per chip family, chosen with the module."""
+
+    # Reset, configure (frequency, SF, BW, CR, sync word), start RX.
+    async def open(self) -> None: ...
+
+    # Next received frame; raises OSError if the radio is lost.
+    async def receive(self) -> LoRaFrame: ...
+
+    async def close(self) -> None: ...
+
+
+@dataclass(frozen=True)
+class LoRaFrame:
+    payload: bytes  # the raw Serranet packet, starting at the magic byte
+    rssi: int  # dBm, of the last hop
+    snr: float  # dB
+
+
+async def run(driver: LoRaDriver) -> AsyncIterator[Advert]:
+    """The Source: open the driver, then yield one Advert per received frame."""
+```
+
+- **Source contract:** like `sim.run()`, it is an async iterator of `Advert` (`t_ms`, `addr`, `rssi`, `data`). `data` is the LoRa payload as received, which is the raw Serranet packet; no extra framing, so `protocol.decode()`, dedup, `--record` and the event JSON are unchanged.
+- **I/O:** `spidev` for SPI and `gpiod` (libgpiod v2) for reset and the RX-done interrupt, wrapped so nothing blocks the asyncio loop (see [Gotchas](#gotchas)).
+- **Radio metadata:** `rssi` maps onto the existing `rssi` field. `snr` has no field yet; adding it to `Advert`, the capture and the event is an additive change (see [Open items](#open-items)). LoRa has no sender address, so `addr` would carry a fixed placeholder or be dropped when `Advert` is renamed.
+- **Failure:** the driver raises `OSError` when the radio is lost. `__main__._open_source()` already treats a source's errors as "source failed": `/health` reports `scanner: "down"` and the source is reopened every 5 s without ending the run.
+- **Radio parameters** (frequency plan, spreading factor, bandwidth, sync word) must match the nodes' firmware; they get pinned with the module choice.
 
 ---
 
@@ -201,22 +245,22 @@ The `data` line, expanded:
 |---|---|
 | `run_id` | Random ID chosen when `serra-base` starts. A new value means `seq` and `t_ms` restarted |
 | `seq` | Event counter for this run, starting at 1 |
-| `t_ms` | Pi monotonic clock, in ms, when the advertisement arrived. Use it for the ~2 s grouping window, never as wall-clock time |
+| `t_ms` | Pi monotonic clock, in ms, when the packet arrived. Use it for the ~2 s grouping window, never as wall-clock time |
 | `rssi` | Signal strength at the base, in dBm, of the **last hop**, not of the origin node. `null` when the radio gave no reading |
-| `raw` | Manufacturer data as received (after the company ID), lowercase hex. Goes into `packets.raw` |
+| `raw` | The packet bytes as received from the source, lowercase hex. Goes into `packets.raw` |
 | `magic` … `type` | Header fields, as in [Input](#input-serranet-packets). `type` is `"ALERT"` or `"HEARTBEAT"` |
 | `node_id` | The origin node, the node that heard the sound (same value as `src`). Matches `nodes.node_id` in Supabase, so the ingest writes it to `alerts.src_node_id` as is. A relayed packet still carries the origin's ID, not the relay's |
-| `node_hex` | `node_id` as four uppercase hex digits, e.g. `"0x0B16"`: what the Pico prints at boot (`[mesh] node 0x0b16`). For people; the ingest uses `node_id` |
+| `node_hex` | `node_id` as four uppercase hex digits, e.g. `"0x0B16"`. For people; the ingest uses `node_id` |
 | `hops` | `TTL_INITIAL - ttl` |
 | `alert` | Present only when `type` is `"ALERT"` |
 
-The example is a real encoding: node `7246` (`0x1C4E`), `msg_id` 286, three hops out, a whistle at 62% confidence, 85.3 dB, three blasts. It should be the first entry in `tests/vectors.json`.
+The example is a real encoding: node `7246` (`0x1C4E`), `msg_id` 286, three hops out, a whistle at 62% confidence, 85.3 dB, three blasts. It is the first entry in `tests/vectors.json`.
 
 The stream opens with `retry: 2000` (reconnect after 2 s) and sends a `: ping` comment line after 15 s with no events, so proxies and dead connections don't hang. Responses carry `Access-Control-Allow-Origin: *`, so the dashboard can open the stream straight from the browser.
 
 **Resuming:** the server keeps the last 1,000 events. A client that reconnects with `Last-Event-ID` gets what it missed, as long as it's still buffered. If the `run_id` in that ID no longer matches, the client gets the whole buffer. A client that connects **without** `Last-Event-ID` gets live events only, nothing from before it connected. Browsers' `EventSource` sends `Last-Event-ID` automatically when it reconnects. A non-browser ingest should remember the last ID it stored and send it when it starts up.
 
-**Slow clients:** a client that falls 256 events behind is disconnected instead of being waited for, because waiting would stall the scanner. It reconnects with `Last-Event-ID` and catches up from the buffer.
+**Slow clients:** a client that falls 256 events behind is disconnected instead of being waited for, because waiting would stall the source. It reconnects with `Last-Event-ID` and catches up from the buffer.
 
 **Ingest note:** `peak_db` is in the event for display. The Supabase schema generates `peak_db` from `peak_level`, so the ingest writes `peak_level` only (writing `peak_db` is an error).
 
@@ -224,15 +268,14 @@ The stream opens with `retry: 2000` (reconnect after 2 s) and sends a `: ping` c
 
 ### `GET /health`
 
-Decoder status as JSON, for the dashboard's boot screen and for checking the setup before going on stage:
+Decoder status as JSON, for the dashboard's boot screen and for checking the setup before a field test. Exactly these fields:
 
 ```json
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "run_id": "6f1c2a",
-  "source": "ble",
+  "source": "sim",
   "scanner": "up",
-  "company_id": 65535,
   "magic": 94,
   "uptime_s": 812,
   "clients": 1,
@@ -247,7 +290,9 @@ Decoder status as JSON, for the dashboard's boot screen and for checking the set
 }
 ```
 
-`scanner` is `up`, `starting` or `down` (Bluetooth off or adapter missing; serra-base keeps running and retries every 5 s, see [Gotchas](#gotchas)). With `--source sim` it's always `up`. `uptime_s` and the counters belong to the `run_id`; `clients` is the number of open `/events` streams. `adverts` counts every advertisement under company `0xFFFF`; `packets` counts what went out on `/events`.
+`company_id` was removed in 0.3.0 with BLE; every other field is unchanged.
+
+`scanner` is `up`, `starting` or `down` (the source failed; serra-base keeps running and retries every 5 s). With `--source sim` it's always `up`. The name is a leftover from the BLE scanner; renaming it to `radio` is an [open item](#open-items) and would need the same change in `app/`. `uptime_s` and the counters belong to the `run_id`; `clients` is the number of open `/events` streams. `adverts` counts every raw packet the source handed over (also a BLE-era name); `packets` counts what went out on `/events`.
 
 ---
 
@@ -255,42 +300,37 @@ Decoder status as JSON, for the dashboard's boot screen and for checking the set
 
 Commands, from `base-station/`. Run `uv sync` once first.
 
-**Works today:** `uv run serra-base --source sim` and `uv run serra-base --source ble [-v] [--record captures/x.ndjson]`. Both serve `/events` and `/health` on port 8080, and also print one JSON event per line (the [event](#output-event-stream) without the SSE framing) to stdout, with counters on stderr. `--source replay` is planned. If the port is taken, serra-base exits 2 with a one-line error.
+**Works today:** `uv run serra-base` (same as `--source sim`). It serves `/events` and `/health` on port 8080, and also prints one JSON event per line (the [event](#output-event-stream) without the SSE framing) to stdout, with counters on stderr. If the port is taken, serra-base exits 2 with a one-line error. Ctrl-C (SIGINT) stops it cleanly with a final counters line.
 
 | Where | Command | For | |
 |---|---|---|---|
-| Laptop | `uv run serra-base --source sim` | Building `app/` with no Pi and no Picos: fake alerts and heartbeats from three placeholder node IDs (`0x1C4E`, `0x2A10`, `0x3B7F`) until `app/supabase/seed.sql` exists | now |
+| Laptop | `uv run serra-base --source sim` | Building `app/` with no Pi and no sensor nodes: fake alerts and heartbeats from three placeholder node IDs (`0x1C4E`, `0x2A10`, `0x3B7F`) until `app/supabase/seed.sql` exists | now |
 | Laptop | `uv run serra-base --source replay captures/sample.ndjson` | Replaying a recorded session, timing included | planned |
-| Pi | `uv run serra-base --source ble --record captures/demo.ndjson` | The real thing (the systemd unit runs the same thing, recording to `captures/live.ndjson`) | now |
-| Laptop | `uv run serra-base --source ble` | Stage fallback if the Pi fails. Point the ingest at `http://localhost:8080` | now |
+| Pi | `uv run serra-base --source lora --record captures/field.ndjson` | The real thing, through the SPI LoRa HAT | planned |
 
 | Option | Default | | |
 |---|---|---|---|
-| `--source` | `ble` | `ble`, `sim` or `replay <file>` | `ble`, `sim` now; `replay` planned |
-| `--record <file>` | off | Append every new advertisement under company `0xFFFF` (identical repeats from the same address are skipped), **before** decoding, as NDJSON: `{"t_ms": ..., "addr": "...", "rssi": -66, "data": "<hex>"}` | now |
+| `--source` | `sim` | `sim` now; `lora` and `replay <file>` planned | now |
+| `--record <file>` | off | Append every raw packet the source hands over, **before** decoding, as NDJSON: `{"t_ms": ..., "addr": "...", "rssi": -66, "data": "<hex>"}` | now |
 | `--magic` | `0x5E` | Magic byte to accept. Override while firmware and decoder disagree | now |
-| `--company-id` | `0xFFFF` | Manufacturer-data company ID to scan for | now |
-| `--verbose`, `-v` | off | More detail on stderr | now |
+| `--verbose`, `-v` | off | Log dropped packets to stderr | now |
 | `--seed` | random | `sim` only: seed for a repeatable fake mesh | now |
-| `--interval` | `2.0` | `sim` only: seconds between simulated alerts. Each alert is heard over several paths (2–4 adverts), with an occasional heartbeat or bad-magic advert in between | now |
+| `--interval` | `2.0` | `sim` only: seconds between simulated alerts. Each alert is heard over several paths (2–4 packets), with an occasional heartbeat or bad-magic packet in between | now |
 | `--host` | `0.0.0.0` | Listen address | now |
 | `--port` | `8080` | Listen port | now |
 
-**Testing with a phone:**
-
-- In nRF Connect's advertiser, add manufacturer data with company `0xFFFF` and value `5e4e1cffff1e010101019e5503c089460103` (the [example](#output-event-stream) packet), then run `uv run serra-base --source ble -v` and, in another terminal, `curl -N localhost:8080/events`. Change the `msg_id` bytes (bytes 6–7, `1e01`) to see a new event. While the phone keeps advertising the same bytes, no new event appears: repeats from the same address are skipped, and dedup drops the rest for as long as the packet stays on air.
-
 ---
 
-## Pi setup (once)
+## Pi setup
 
-Do this **before the event, with internet**. In gadget mode the Pi has no internet, so dependencies have to be installed beforehand.
+The Pi 5 stays the base station: decoder only, linked to the laptop over the USB Ethernet gadget. Do the setup **while the Pi still has internet**; in gadget mode it has none, so dependencies have to be installed beforehand.
 
 1. **Flash** Raspberry Pi OS Trixie (64-bit). Images dated 2025-10-20 or later ship `rpi-usb-gadget`; on older ones, `sudo apt install rpi-usb-gadget`.
 2. **Get the code onto the Pi** over Wi-Fi: clone the repo, install uv, then run `uv sync` in `base-station/`.
 3. **Turn on gadget mode:** `sudo rpi-usb-gadget on`, then reboot.
-4. **Install the service** (still with internet): `sudo deploy/setup-pi.sh`, run from your normal user. It runs `uv sync`, adds you to the `bluetooth` group, and installs and starts `serra-base.service` from this checkout, so the decoder starts on boot, records to `captures/live.ndjson` and restarts if it crashes. Logs: `journalctl -u serra-base -f`.
-5. **Connect** the Pi's USB-C port to the laptop (through a powered hub, see below), wait for it to boot, then from the laptop:
+4. **Install the service — not deployable yet.** `sudo deploy/setup-pi.sh` (from your normal user) runs `uv sync` and installs `serra-base.service` from this checkout, but the unit's `ExecStart` is commented out until `--source lora` exists, so the install stops with an error at `systemctl restart`. `--source sim` is deliberately not used on the Pi: it would serve fake alerts as if they were real.
+5. **Planned for the LoRa HAT** (TODO block in `deploy/setup-pi.sh`, not implemented): enable SPI (`dtparam=spi=on` in `/boot/firmware/config.txt`, then reboot), add the service user to the `spi` and `gpio` groups, and set `SupplementaryGroups=spi gpio` in the unit.
+6. **Connect** the Pi's USB-C port to the laptop (through a powered hub, see below), wait for it to boot, then from the laptop:
    ```bash
    ssh <user>@10.12.194.1
    curl http://10.12.194.1:8080/health
@@ -298,25 +338,23 @@ Do this **before the event, with internet**. In gadget mode the Pi has no intern
 
 **Power:** in gadget mode the Pi 5 is powered through the same USB-C cable that carries the data, and laptop ports often can't supply enough. Raspberry Pi recommends a powered USB hub between the laptop and the Pi. On the Pi, `vcgencmd get_throttled` should print `throttled=0x0`; anything else means undervoltage or throttling.
 
-**Stopping or removing the service:**
+**Stopping or removing the service** (once it is deployable):
 
-- **To run `serra-base` by hand on the Pi** (e.g. `uv run serra-base --source ble -v` while debugging), stop the service first. Otherwise the second instance can't get port 8080 and exits 2.
+- **To run `serra-base` by hand on the Pi** while debugging, stop the service first. Otherwise the second instance can't get port 8080 and exits 2.
   ```bash
   sudo systemctl stop serra-base     # free port 8080; it comes back on the next boot
   sudo systemctl start serra-base    # back to normal
   ```
-- **To remove it** (reflashing, or using the Pi for something else): `sudo deploy/setup-pi.sh --uninstall` stops and disables the service and removes the unit. It keeps `captures/` (recordings), `.venv` and your `bluetooth` group membership (`sudo gpasswd -d <user> bluetooth` to leave the group). Running `sudo deploy/setup-pi.sh` again reinstalls it. `DRY_RUN=1` previews either one.
+- **To remove it:** `sudo deploy/setup-pi.sh --uninstall` stops and disables the service and removes the unit. It keeps `captures/` (recordings) and `.venv`. Running `sudo deploy/setup-pi.sh` again reinstalls it. `DRY_RUN=1` previews either one.
 
 ---
 
 ## Gotchas
 
 - **The Pi's clock is wrong.** In gadget mode the Pi has no internet, so no NTP, and the Pi 5's real-time clock only keeps time with a battery fitted. Events therefore carry `t_ms` (Pi monotonic time) for grouping, and the laptop stamps wall-clock time. Never compare a Pi timestamp with a laptop timestamp.
-- **The same advertisement is reported more than once.** On Linux, bleak goes through BlueZ and calls back on every change to a device's properties, an RSSI change included, each time with the cached manufacturer data; macOS may report every advertisement. So a node that keeps advertising one packet is seen again and again. `ble.py` passes on bytes identical to the last ones from the same address at most once every 10 s (the same sender repeating the same bytes is the same packet), and dedup drops any other repeat. Those throttled repeats aren't skipped outright on purpose: each one refreshes the packet's dedup entry, so a packet that stays on air for more than the 60 s window can't expire and come back as a new event when a relay copy arrives. A steady sender therefore adds about one `duplicates` count (and one `--record` line) every 10 s. Each new Serranet packet changes the bytes, so floods get through. Test it early: advertise changing manufacturer data under `0xFFFF` from nRF Connect on a phone and watch `/events`.
-- **Losing Bluetooth mid-scan is silent.** If the adapter is powered off or unplugged, bluetoothd restarts, or macOS Bluetooth is toggled off after scanning starts, bleak raises nothing; adverts just stop. So after 30 s with no callback from any device, `ble.py` restarts the scan. A healthy adapter carries on. A missing one raises, and `serra-base` reports `scanner: "down"` on `/health`, logs one line, and reopens the scanner every 5 s until it's back. It doesn't exit: the server, the `run_id`, `seq` and dedup carry on, so SSE clients stay connected and nothing has to resync.
-- **`0xFFFF` isn't ours alone.** It's the Bluetooth SIG's testing ID, so other test devices at a hackathon may use it. The magic byte is what tells our packets apart; watch `bad_magic` in `/health`.
 - **RSSI is the last hop.** The base hears whichever node relayed the packet to it, so `rssi` says nothing about how loud or far away the origin node was. Location comes from `peak_level` in the alerts.
-- **Never block the event loop.** Scanner callbacks, the dedup cache and the SSE server share one asyncio loop. A blocking call stalls the scanner, and advertisements are missed while it waits.
+- **The magic byte tells our packets apart.** Other devices may share the radio channel; anything without magic `0x5E` is dropped and counted. Watch `bad_magic` in `/health`.
+- **Never block the event loop.** The source, the dedup cache and the SSE server share one asyncio loop. A blocking call stalls the source and packets can be missed while it waits; the planned LoRa source has to keep SPI and GPIO waits off the loop.
 
 ---
 
@@ -339,12 +377,10 @@ uv run ruff check        # lint
 
 ## Open items
 
-- [x] Pin `MAGIC` (`0x5E`), the type IDs (`1`, `2`), the class IDs and `TTL_INITIAL` (`4`) to `firmware/mesh/packet.h`. A test reads the header and fails if the two sides differ. `--magic` stays as a debugging override. `MESH_TTL_DEFAULT` can still be tuned for the demo layout, as long as `TTL_INITIAL` changes with it.
-- [ ] Define the `HEARTBEAT` payload with firmware. The Supabase schema expects battery percentage and millivolts from it, and the app's packet view proposes `battery_pct` u8 then `millivolts` u16 (3 bytes). Until it's pinned, heartbeats pass through with their bytes in `raw`.
-- [x] `peak_level` units agree with the app (checked against the `app` branch): tenths of a dB everywhere, and `seed.sql` now stores 898 / 593 / 502. The schema generates `peak_db`, so the ingest writes `peak_level` only.
-- [ ] Test BlueZ delivery with nRF Connect (see [Gotchas](#gotchas)).
-- [x] Check the Pi 5's power over the laptop's USB-C, with and without a powered hub.
-- [x] Update the root README and CONTRIBUTING: the dashboard runs on the laptop, and the laptop pulls events from the Pi over USB.
-- [ ] Run the service on the Pi: `sudo deploy/setup-pi.sh`, a reboot, then `curl http://10.12.194.1:8080/health` from the laptop.
-- [ ] `app` branch: the migration header and `app/supabase/README.md` still say the Pi's BLE listener writes Supabase with the `service_role` key. The laptop's ingest pulls `/events` instead.
-
+- [ ] **Choose the LoRa module** (and so the transceiver chip, frequency plan and HAT pinout). Everything LoRa-specific below waits on it.
+- [ ] **Write the LoRa source** (`sources/lora.py`, `--source lora`) as in [Planned: LoRa source](#planned-lora-source), with a fake-driver test like the old BLE source had.
+- [ ] **Make the Pi deployable again:** restore `ExecStart` in `deploy/serra-base.service` with `--source lora`, and implement the SPI/group TODO in `deploy/setup-pi.sh`.
+- [ ] **Rename `scanner` → `radio`** in `/health` (and `adverts` → a transport-neutral name), together with `app/`. Not done yet so the app's contract doesn't change in this step.
+- [ ] **Rename `Advert`** in `sources/__init__.py` to a transport-neutral frame type; decide what replaces `addr`, and add `snr` (an additive change to the capture and the event).
+- [ ] **Replay source:** `sources/replay.py` is empty. Planned: `--source replay <file>` replays a `--record` capture with its original timing.
+- [ ] **Define the `HEARTBEAT` payload** with firmware. The Supabase schema expects battery percentage and millivolts from it, and the app's packet view proposes `battery_pct` u8 then `millivolts` u16 (3 bytes). Until it's pinned, heartbeats pass through with their bytes in `raw`.

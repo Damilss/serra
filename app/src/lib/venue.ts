@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Venue demo: three Serranodes on a taped equilateral triangle, and the loudness trilateration that
 // estimates where a call came from.
 //

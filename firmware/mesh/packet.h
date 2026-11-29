@@ -1,6 +1,7 @@
 /**
- * author: Emilio Scott <milii76@outlook.com>,
- *		   Elias Santillan <emsantil@calpoly.edu>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-13
  * file: packet.h
  *
@@ -11,8 +12,8 @@
  * a contract"): a change here also needs the base-station decoder and the
  * README's Mesh protocol section updated in the same PR.
  *
- * multi-byte fields go over the air little-endian, the RP2350's native
- * order. the base station decodes with Python struct formats:
+ * multi-byte fields go over the air little-endian, the native order of the
+ * Cortex-M33 node MCU. the base station decodes with Python struct formats:
  *   header: '<BHHHBB'   alert: '<BBhIB'
  */
 #ifndef MESH_PACKET_H
@@ -23,21 +24,12 @@
 /**
  * MESH_MAGIC - first byte of every Serranet packet
  *
- * lets a node ignore every other BLE device's advertisements. pinned: the
- * base station's protocol.py has the same value, and its tests read this
- * file and fail if the two differ.
+ * lets a receiver drop any frame that isn't a Serranet packet (other
+ * traffic on the same radio channel). pinned: the base station's
+ * protocol.py has the same value, and its tests read this file and fail if
+ * the two differ.
  */
 #define MESH_MAGIC 0x5E
-
-/**
- * MESH_COMPANY_ID - company ID in the advertisement's manufacturer-data field
- *
- * 0xFFFF is the Bluetooth SIG's ID reserved for testing and prototypes.
- * checking it first drops nearly every other device's advertisements
- * (phones, earbuds, watches use their own IDs); MESH_MAGIC then separates us
- * from other prototypes that also use 0xFFFF.
- */
-#define MESH_COMPANY_ID 0xFFFF
 
 /**
  * MESH_DST_BROADCAST - @dst value meaning "every node"
@@ -49,22 +41,23 @@
  *
  * the base station mirrors this as TTL_INITIAL (hops = TTL_INITIAL - ttl),
  * and its tests fail if the two differ: change both together.
- * TODO: tune for the demo layout (3-5 covers 3-4 nodes).
+ * TODO: tune for the deployment layout and LoRa range.
  */
 #define MESH_TTL_DEFAULT 4
 
 /**
- * MESH_ADV_BUDGET - bytes left for a packet inside one BLE advertisement
+ * MESH_ADV_BUDGET - largest Serranet packet the mesh queues and relays
  *
- * a legacy advertisement is 31 bytes: minus 3 for the flags field and 4 for
- * the manufacturer-data header (length, type, company ID 0xFFFF) leaves 24.
+ * 24 bytes is a legacy value from the old radio link. the name is kept for
+ * now because mesh.c and tx_queue.c (to port) still use it; the LoRa port
+ * replaces it with a LoRa payload limit (see firmware/radio/README.md).
  */
 #define MESH_ADV_BUDGET 24
 
 /**
  * mesh_type_t - what follows the header, stored in mesh_pkt_t.type
  * @MESH_TYPE_ALERT: an alert_payload_t
- * @MESH_TYPE_HEARTBEAT: "I'm alive" (stretch goal; payload not defined yet)
+ * @MESH_TYPE_HEARTBEAT: "I'm alive" (payload not defined yet)
  */
 typedef enum mesh_type {
 	MESH_TYPE_ALERT = 1,
@@ -126,7 +119,7 @@ typedef struct __attribute__((packed)) alert_payload {
 static_assert(sizeof(mesh_pkt_t) == 9, "mesh header is 9 bytes");
 static_assert(sizeof(alert_payload_t) == 9, "alert payload is 9 bytes");
 static_assert(sizeof(mesh_pkt_t) + sizeof(alert_payload_t) <= MESH_ADV_BUDGET,
-			  "an alert must fit in one BLE advertisement");
+			  "an alert must fit in MESH_ADV_BUDGET");
 static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__,
 			  "packets are sent in native order, which must be little-endian");
 

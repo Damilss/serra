@@ -1,5 +1,9 @@
-// Serranet packets exactly as they go over the air, for the packet view.
-// Layout: firmware/mesh/packet.h. Little-endian, like the firmware's packed structs.
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+// Serranet packets exactly as the firmware lays them out, for the packet view.
+// Layout: firmware/mesh/packet.h (18 bytes: 9-byte header + 9-byte payload). Little-endian, like the
+// firmware's packed structs. Any framing the LoRa radio adds around these bytes is not shown.
 
 import { CLS } from './alerts';
 import { db, hex2, hex4, pad } from './format';
@@ -28,8 +32,7 @@ export type PacketInput =
     };
 
 /**
- * Builds one advertisement field by field:
- *   AD header (length, 0xFF manufacturer data, company 0xFFFF)
+ * Builds one Serranet packet field by field:
  *   mesh_pkt_t header, 9 bytes: magic, src, dst, msg_id, ttl, type
  *   ALERT payload (alert_payload_t, 9 bytes): class_id, confidence, peak_level (i16), timestamp, blast_count
  *   or HEARTBEAT payload: battery and millivolts, a proposal until firmware defines it
@@ -44,9 +47,6 @@ export function buildPacket(src: number, x: PacketInput, time = new Date()): Pac
     grp,
   });
   const fields: PacketField[] = [
-    F('AD len', [0], '', 'ad'),
-    F('AD type', [0xff], 'manufacturer data', 'ad'),
-    F('company', u16(0xffff), '0xFFFF (testing ID)', 'ad'),
     F('magic', [MESH_MAGIC], `0x${hex2(MESH_MAGIC)} · Serranet`, 'hdr'),
     F('src', u16(n.nodeId), `${hex4(n.nodeId)} · N${pad(n.num)} ${n.name}`, 'hdr'),
     F('dst', u16(0xffff), '0xFFFF · broadcast', 'hdr'),
@@ -74,9 +74,8 @@ export function buildPacket(src: number, x: PacketInput, time = new Date()): Pac
       F('millivolts', u16(mv), `${mv} mV (proposed)`, 'pl'),
     );
   }
-  const len = fields.slice(1).reduce((s, f) => s + f.bytes.length, 0);
-  fields[0] = { ...fields[0], bytes: [len], val: `${len} bytes follow` };
-  return { id: ++packetSeq, kind: x.kind, src, time, fields, size: len + 1 };
+  const size = fields.reduce((s, f) => s + f.bytes.length, 0);
+  return { id: ++packetSeq, kind: x.kind, src, time, fields, size };
 }
 
 /** All bytes of a packet as space-separated hex. */

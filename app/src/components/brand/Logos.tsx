@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Serra brand marks as React components (serra_brand/logos/svg, on-dark versions).
 
 import { ARCS, ARC_PATHS, NODE_WORD, SERRA_WORD } from './paths';

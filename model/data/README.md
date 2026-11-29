@@ -19,9 +19,32 @@ uv run fetch_sounds.py    # screams + background noise, ~3.3 GB download, ~2.7 G
 
 All three are CC-BY: credit them wherever the model is published.
 
+## Dataset manifest
+
+**Status: format defined, not generated yet.** Every clip that goes into a shipped model needs a row, so the build can be reproduced and its rights checked (brief §10). Clips with unclear or incompatible terms stay out of the production manifest.
+
+One row per source clip (before cutting, mixing or augmenting), as CSV with a header row. It is planned to live at `model/manifest.csv`, outside this git-ignored folder, so it is committed with the model it describes. Examples below are illustrative:
+
+| Field | What | Example |
+|---|---|---|
+| `clip_id` | Stable ID, unique across sources: `<source>/<path inside the source>` | `nonspeech7k/train/scream_0042.wav` |
+| `source_url` | Where the original file came from (dataset record or file URL; for our own takes, the session ID) | `https://zenodo.org/records/6967442` |
+| `author` | Author or contributor as the dataset gives it; for our takes, the session's speaker or whistle ID (not a name) | `Rashid, Li, Du` |
+| `license` | SPDX ID, or the dataset's own terms | `CC-BY-4.0` |
+| `sha256` | SHA-256 of the original file's bytes, 64 hex digits | `9f86d081...` |
+| `class` | Serra class the clip feeds | `scream` |
+| `split` | `train`, `dev` or `test` | `test` |
+| `consent` | For our own recordings: the consent or collection terms it was recorded under; empty for public datasets | `field-2026-11` |
+
+Rules:
+
+- `sha256` is of the file as downloaded or recorded, so a changed upstream file shows up as a mismatch.
+- Group by speaker, session, site / day and original recording before splitting, so one voice or session never lands on both sides.
+- The model card records which manifest (by its own SHA-256) a checkpoint was trained on.
+
 ## Our own recordings
 
-`uv run record.py <class>` records through the INMP441 and saves here (see [the model README](../README.md#recording-through-the-mic)). Files from any other recorder work too: put takes in `recordings/<class>/`, where `<class>` is `whistle`, `scream`, `help`, `other_speech` or `background`:
+`record.py` saves takes here, but it still targets the legacy board and is waiting to be ported (see [the model README](../README.md#recording-through-the-mic)). Files from any other recorder work: put takes in `recordings/<class>/`, where `<class>` is `whistle`, `scream`, `help`, `other_speech` or `background`:
 
 ```
 data/recordings/
@@ -31,7 +54,7 @@ data/recordings/
 ```
 
 - **Format:** WAV, mono, 16 kHz. A file can be any length and hold many takes; `dataset.py` cuts it up (one window per burst of sound for whistle / scream / help, the whole file for background).
-- **24-bit files are treated as raw INMP441 audio** (the signed 24-bit samples the node reads, `word >> 8`) and go through the same DC-removal and gain code the board runs. **16-bit files** (a laptop or phone mic) are used as they are.
+- **24-bit files are treated as raw node-mic audio** (signed 24-bit samples, as the legacy INMP441 node read them, `word >> 8`) and go through the same DC-removal and gain code the firmware runs. That rule and the gain must be re-checked once the STM32U575 PDM / ADF capture exists. **16-bit files** (a laptop or phone mic) are used as they are.
 - Leave a second or two of quiet between takes, and a few seconds of room tone at the start.
 - Files, not seconds, are assigned to train / dev / test: within each class, in time order, every third-of-five take is test and every fifth is dev. So record several files per class; a class needs at least three before it has a test take. One file per person or per session is a good unit: it keeps one voice from landing on both sides.
 - Get consent before recording anyone ([CONTRIBUTING](../../CONTRIBUTING.md#data-and-recordings)).

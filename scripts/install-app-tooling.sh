@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 #
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+#
 # File: scripts/install-app-tooling.sh
-# Author: Emilio Scott
 # Date: 2026-11-14
 #
 # Installs the tooling to develop, test and run the base station dashboard (app/):

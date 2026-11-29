@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Floor plan of the venue triangle. Click the floor (or a taped mark below it) to simulate a call there.
 
 import { useEffect, useRef } from 'react';

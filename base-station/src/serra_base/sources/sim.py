@@ -1,6 +1,9 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Simulated mesh: fake nodes raising alerts, heard directly and via relays.
 
-Lets app/ and the rest of the pipeline run with no Pi and no Picos.
+Lets app/ and the rest of the pipeline run with no Pi and no sensor nodes.
 """
 
 import asyncio

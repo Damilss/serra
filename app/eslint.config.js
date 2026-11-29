@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // ESLint (flat config) for app/: the Next.js app (TypeScript + React), the Playwright tests and the
 // Node scripts. Formatting is Prettier's job;
 // eslint-config-prettier turns off the style rules that would fight it.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // State for the venue demo page (/demo): the triangle layout, the calls located so far, and the live
 // link to the base-station decoder. Separate from the field dashboard's store.
 //

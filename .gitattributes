@@ -1,0 +1,27 @@
+# Normalize line endings for text files; binaries are detected automatically.
+# app/.gitattributes refines this for app/ (eol=lf).
+* text=auto
+
+# Altium project and output-job files are small INI-style text: keep them in
+# Git (not LFS). Altium is Windows-only and writes CRLF, so check them out as
+# CRLF to avoid whole-file diffs.
+hardware/**/*.PrjPcb text eol=crlf
+hardware/**/*.OutJob text eol=crlf
+
+# Git LFS: hardware binaries (Altium documents and libraries, 3D models,
+# Fusion archives, release zips). Run `git lfs install` before `git add`.
+hardware/**/*.SchDoc filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.PcbDoc filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.SchLib filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.PcbLib filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.IntLib filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.step filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.stp filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.STEP filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.f3d filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.f3z filter=lfs diff=lfs merge=lfs -text
+hardware/**/*.zip filter=lfs diff=lfs merge=lfs -text
+
+# Vendor reference PDFs (the Pico-era PDFs moved to docs/archive/pico-2w/ and
+# stay normal Git blobs). Install git-lfs (`git lfs install`) before `git add`.
+docs/refs/**/*.pdf filter=lfs diff=lfs merge=lfs -text

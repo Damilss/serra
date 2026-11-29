@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Alerts: classes, the mock alert generator (sound model + mesh flood timing) and the text the
 // dashboard shows for an alert.
 

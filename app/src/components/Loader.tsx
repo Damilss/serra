@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Loading screen between the welcome page and the dashboard: the call mark's arcs turn into three
 // circles and all four orbit. Purely for show (about 3.5 s).
 // Lives in the root layout so it survives the route change and can fade out over the dashboard.
@@ -18,7 +21,7 @@ const useLoader = create<{ phase: Phase; set: (p: Phase) => void }>()((set) => (
 
 const TEXT: Record<Phase, [string, string]> = {
   idle: ['', ''],
-  in: ['Joining Serranet', 'Scanning BLE'],
+  in: ['Joining Serranet', 'Listening on LoRa'],
   morph: ['Joining Serranet', 'Syncing 5 Serranodes'],
   spin: ['Joining Serranet', 'Syncing 5 Serranodes'],
   online: ['Serranet online', 'Opening map'],

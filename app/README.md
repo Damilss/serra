@@ -1,6 +1,13 @@
 # Serra base station dashboard
 
-The web app rescuers use at the base station. It runs on the demo laptop, with no internet, and shows where Serranodes heard distress calls: a live map of the Serranet, the alert, which nodes confirmed it and how loud, and the search area it narrows down to.
+The web app rescuers use at the base station. It runs on the laptop next to the base station, with no internet, and shows where Serranodes heard distress calls: a live map of the Serranet, the alert, which nodes confirmed it and how loud, and the search area it narrows down to.
+
+**Data path.** Serranodes send Serranet packets over LoRa. The base station, a Raspberry Pi 5 with an SPI LoRa HAT (module not chosen yet), runs the decoder `serra-base` ([`base-station/`](../base-station)) and serves decoded packets on `GET /events` over a USB Ethernet link to this laptop (the Pi is always `10.12.194.1`). On the laptop, an ingest (planned, not built yet) pulls `/events` and writes the local Supabase; the dashboard reads Supabase. The venue demo (`/demo`) skips Supabase and reads `/events` straight from the browser.
+
+```
+Serranodes ─LoRa─▶ Pi 5 + LoRa HAT (serra-base) ══USB Ethernet══▶ laptop: ingest (planned) ─▶ Supabase ─▶ dashboard
+                                                                       └──────── /demo reads /events directly
+```
 
 Built with **Next.js 16** (App Router), **React 19**, **TypeScript**, **Tailwind CSS 4** and **Zustand**.
 
@@ -43,14 +50,14 @@ npx playwright install chromium                 # browser for the E2E tests
 winget install -e --id Gitleaks.Gitleaks        # secret scanner (macOS: brew install gitleaks)
 ```
 
-### On the demo laptop
+### On the base-station laptop
 
 ```bash
 npm run build
 npm run start -- -H 0.0.0.0                     # serve on the local network, port 3000
 ```
 
-Phones on the same network can then open `http://<laptop-ip>:3000`. Do the `npm install` and the first build **before the event, with internet**; after that nothing needs a connection (fonts are bundled, there are no CDN requests).
+Phones on the same network can then open `http://<laptop-ip>:3000`. Do the `npm install` and the first build **while you still have internet**; after that nothing needs a connection (fonts are bundled, there are no CDN requests).
 
 ## What to try
 
@@ -73,7 +80,7 @@ On the field dashboard:
 
 ## Venue demo
 
-`/demo` is the view for the live hackathon demo: three Serranodes (A, B, C) on an equilateral triangle taped on the floor, 20 ft a side, and the base station off to the side.
+`/demo` is a bench test for locating calls: three Serranodes (A, B, C) on an equilateral triangle taped on the floor, 20 ft a side, and the base station off to the side.
 
 **How a call is located (loudness trilateration, [`lib/venue.ts`](src/lib/venue.ts)).** Every node reports how loud it heard the call (`peak_level`). For each spot on a 5 cm grid over the floor, the solver assumes the call came from there:
 
@@ -97,7 +104,7 @@ Error grows with the triangle: at 200 ft per side, ±1 dB gives about 9 ft.
 **Using it**
 
 - **Rehearse:** click the floor, or a **Taped mark** button (X1 centre, X2 near A, X3 edge B–C, X4 outside), to simulate a call there.
-- **"Show where the caller really was":** draws the true spot next to the estimate, for rehearsal. Turn it off on stage.
+- **"Show where the caller really was":** draws the true spot next to the estimate, for rehearsal. Turn it off for a blind test.
 - **Measurement noise:** sets how much the simulated readings wobble.
 - **Triangle side:** change it if the venue forces a different size.
 
@@ -105,19 +112,19 @@ Error grows with the triangle: at 200 ft per side, ±1 dB gives about 9 ft.
 
 ### Live from the Serranodes
 
-The page connects straight to the base-station decoder (`serra-base` on the Pi, branch `base-station`), which serves every decoded packet on `GET /events` and its status on `GET /health`. No Supabase is needed for the demo.
+The page connects straight to the base-station decoder (`serra-base` on the Pi, in [`base-station/`](../base-station)), which serves every decoded packet on `GET /events` and its status on `GET /health`. No Supabase is needed for the venue demo.
 
-1. **Plug in the Pi** over USB and check it: `curl http://10.12.194.1:8080/health` should show `"source": "ble"` and `"scanner": "up"` (see `docs/receiving-packets-on-laptop.md` on the `base-station` branch).
+> **Status:** the Pi's LoRa receive path is not built yet (LoRa module not chosen), so `serra-base` only has `--source sim` today. Until LoRa lands, use the mock decoder or `--source sim` below. The steps here are the intended flow once it does.
+
+1. **Plug in the Pi** over USB and check it: `curl http://10.12.194.1:8080/health` should show `"scanner": "up"` (see [`docs/receiving-packets-on-laptop.md`](../docs/receiving-packets-on-laptop.md)).
 2. **Open `/demo`**, and in **Live decoder** press **Pi over USB**. The pill turns **Live** and the top bar says **Decoder live**. The address, node IDs and calibration are remembered in this browser.
 3. **Assign the corners.** New Serranodes fill A, B, C in the order they're first heard (the default IDs are the simulator's). Whistle right next to node A: it should read loudest. If not, pick the right mesh ID for each corner from the dropdowns.
 4. **Calibrate.** Stand on X1 (the centre, equally far from all three), whistle, then press **Calibrate at X1**. Each node gets the offset that brings it to the three's average, which evens out the microphones.
-5. **Demo.** Turn off "Show where the caller really was". Each whistle, scream or "help" becomes one call: alerts from different nodes within 2 s are grouped (by the Pi's clock, `t_ms`), each node's loudest alert is its reading, and the call is located once all three nodes have reported. If only one or two report, the call is logged as "Heard by A only" (or "A + B") and not located.
+5. **Run it.** Turn off "Show where the caller really was". Each whistle, scream or "help" becomes one call: alerts from different nodes within 2 s are grouped (by the Pi's clock, `t_ms`), each node's loudest alert is its reading, and the call is located once all three nodes have reported. If only one or two report, the call is logged as "Heard by A only" (or "A + B") and not located.
 
 **How it's wired:** `lib/decoder.ts` opens the SSE stream with `EventSource`, polls `/health` every 3 s, and groups ALERT events into calls. `ingest()` in `lib/venueStore.ts` maps each `src` to a corner, applies the calibration, and runs `trilaterate()`. If the stream drops, the page reconnects after 2 s **without** resuming: a resume would replay buffered packets as if they were new calls.
 
 **Rehearsing without the Pi:** `npm run mock:decoder` serves the same `/events` and `/health` on `localhost:8080`, with three nodes (`0x1C4E`, `0x2A10`, `0x3B7F`) reporting a call at a random spot every 4 s; it prints where each call really was. Then press **This laptop** on `/demo`. Options: `--at X1` (always the centre, to try Calibrate), `--skew 0,2.5,-1.5` (uneven microphones, dB), `--miss 0.2` (each node misses 20% of calls), `--noise 2`, `--interval 6`, `--port 8081`. Run options go after `--`: `npm run mock:decoder -- --at X1`. `uv run serra-base --source sim` (in `base-station/`) works too, but each of its alerts comes from a single node, so its calls show as "heard by one node".
-
-**Stage fallback:** if the Pi fails, run `uv run serra-base --source ble` on the laptop and press **This laptop**.
 
 ## Project structure
 
@@ -141,7 +148,7 @@ app/
 │   │   ├── demo/                 VenueDemo (page shell, decoder link), VenueMap (floor plan), VenuePanel (result, live decoder, setup, log)
 │   │   └── dashboard/            Dashboard (shell + loops) and one file per panel:
 │   │                             TopBar, Stats, AlertCard, Picker, MapView, ReplayBar,
-│   │                             Feed, PacketView, NodePanel, PicoBoard, Waveform, Rescuer
+│   │                             Feed, PacketView, NodePanel, NodeBoard, Waveform, Rescuer
 │   └── lib/
 │       ├── types.ts              the data contract: nodes, alerts, readings, packets
 │       ├── store.ts              field dashboard state and actions (Zustand)
@@ -162,7 +169,7 @@ app/
 ├── tests/e2e/                    Playwright tests
 ├── supabase/                     local database: schema, seed data (see supabase/README.md)
 ├── scripts/                      git hook helpers, gitleaks wrapper, mock-decoder.mjs (rehearse /demo without the Pi)
-├── .husky/                       repo-wide git hooks
+├── .husky/                       repo-wide git hooks (hook scripts missing on this branch, see Git hooks)
 ├── components.json               shadcn/ui config
 ├── next.config.ts, tsconfig.json, postcss.config.mjs, eslint.config.js, playwright.config.js
 └── package.json
@@ -197,16 +204,16 @@ Every change goes through an action (`simulate`, `setStatus`, `startReplay`, `lo
 - **Every second:** updates the "last heard" counters.
 - **Keyboard:** `←`, `→` and `W`.
 
-**Timing.** Alerts run on `now()` (seconds since page load). The delays are slowed down so a demo audience can follow them: 2.2 s to classify on the node, 0.75 s per mesh hop.
+**Timing.** Alerts run on `now()` (seconds since page load). The delays are slowed down so a viewer can follow them: 2.2 s to classify on the node, 0.75 s per mesh hop.
 
 **The data contract.** [`lib/types.ts`](src/lib/types.ts) defines what the UI consumes:
 
 | Type                        | Meaning                                                                                   |
 | --------------------------- | ----------------------------------------------------------------------------------------- |
-| `Serranode` / `BaseStation` | Nodes, with mesh ID, flash serial, position, battery, signal.                             |
+| `Serranode` / `BaseStation` | Nodes, with mesh ID, device unique ID, position, battery, signal.                         |
 | `Alert`                     | One distress event: class, confidence, readings, hops, the fix and search radius, status. |
 | `Reading`                   | One node's reading of a call: distance, delay and `peak` (`peak_level`, tenths of a dB).  |
-| `Packet`                    | One advertisement, field by field (bytes + decoded value).                                |
+| `Packet`                    | One Serranet packet (18 bytes), field by field (bytes + decoded value).                   |
 
 The fields line up with the firmware's `mesh/packet.h` and with the Supabase tables in [`supabase/migrations`](supabase/migrations).
 
@@ -269,7 +276,7 @@ The plan, so the UI doesn't change:
    - map the rows onto `lib/types.ts`;
    - subscribe to Supabase Realtime and, on each change, call the same store actions the mock feed uses.
 4. **Send Acknowledge / Resolve to the database.** These become updates of `alerts.status` and `note`, the only columns the dashboard is allowed to change.
-5. **Keep the mock feed behind a switch** (for example `NEXT_PUBLIC_DATA=mock`), so the demo still works without the Pi.
+5. **Keep the mock feed behind a switch** (for example `NEXT_PUBLIC_DATA=mock`), so the dashboard still works without the Pi.
 
 ## What's mock data
 
@@ -278,7 +285,8 @@ Mock today:
 - **Nodes:** names, positions, battery, IDs and signal.
 - **Stats:** latency, inference time, energy and battery life.
 - **Terrain:** Hollow Pine Wilderness is fictional and generated in code.
-- **Packets:** they follow the firmware's `packet.h` (magic `0x5E`, class IDs 1 whistle, 2 scream, 3 help). The magic byte is still marked as a placeholder in firmware. The HEARTBEAT payload (battery, millivolts) is a proposal: firmware hasn't defined it yet.
+- **Packets:** they follow the firmware's `packet.h` (magic `0x5E`, class IDs 1 whistle, 2 scream, 3 help): the 9-byte header and 9-byte payload only, without whatever framing the LoRa radio adds. The magic byte is still marked as a placeholder in firmware. The HEARTBEAT payload (battery, millivolts) is a proposal: firmware hasn't defined it yet.
+- **Node unique IDs:** the `uid` strings in `lib/geo.ts` and `supabase/seed.sql` are made up.
 
 ## Testing and checks
 
@@ -313,6 +321,8 @@ Playwright builds the app and serves it on port **3100** (or reuses a server alr
 ## Git hooks (whole repository)
 
 `npm install` points git's `core.hooksPath` at `app/.husky`, so the hooks check **every** commit and push in the repo, not just `app/`. They only run for people who have run `npm install` here.
+
+> **Missing on this branch:** the hook scripts themselves (`app/.husky/pre-commit`, `app/.husky/pre-push`) are not in git here; only husky's generated `app/.husky/_/` appears after `npm install`. So the hooks below do not run until the scripts are restored. `app/supabase/config.toml` is also missing (see [supabase/README.md](supabase/README.md)).
 
 | Hook         | Checks                                                                                                                                                       |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |

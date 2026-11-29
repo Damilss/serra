@@ -1,7 +1,11 @@
+-- SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+-- Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 -- Serra base station schema.
 --
--- Writers: the base-station BLE listener (Python + bleak) decodes Serranet packets and writes here
--- with the service_role key, which bypasses row level security.
+-- Writers: the ingest on the laptop (planned, not built yet) pulls decoded Serranet packets from the
+-- base-station decoder's /events stream and writes here with the service_role key, which bypasses
+-- row level security.
 -- Readers: the dashboard uses the anon key. It can read everything, and can only change an alert's
 -- status (acknowledge / resolve). Realtime is on for every table so the dashboard updates live.
 --
@@ -12,8 +16,8 @@
 
 -- ───────────── Serranodes and the base ─────────────
 create table public.nodes (
-	node_id        integer primary key check (node_id between 0 and 65535), -- mesh_pkt_t.src, derived from the flash ID
-	uid            text unique,                                              -- full flash serial, e.g. E6614C311B5A9F2D
+	node_id        integer primary key check (node_id between 0 and 65535), -- mesh_pkt_t.src, derived from the MCU unique ID
+	uid            text unique,                                              -- full device unique ID as hex (seed values are made up)
 	num            smallint unique,                                          -- display number: N01, N02, ...
 	name           text not null,                                            -- "Falls Overlook"
 	role           text not null default 'field' check (role in ('field', 'base')),
@@ -29,7 +33,7 @@ create table public.nodes (
 	created_at     timestamptz not null default now()
 );
 
-comment on table public.nodes is 'Serranodes and the base station. Positions are entered when a node is placed (the Pico has no GPS).';
+comment on table public.nodes is 'Serranodes and the base station. Positions are entered when a node is placed (the nodes have no GPS).';
 
 -- ───────────── Alerts: one row per distress event ─────────────
 -- The base station groups copies of the same call heard by several nodes (arrivals within ~2 s)
@@ -85,7 +89,7 @@ create table public.packets (
 	msg_id       integer,
 	ttl          smallint,
 	type         text not null check (type in ('ALERT', 'HEARTBEAT')),
-	raw          bytea not null,                                          -- manufacturer data bytes as received
+	raw          bytea not null,                                          -- Serranet packet bytes as received
 	decoded      jsonb                                                    -- field-by-field decode for the packet view
 );
 

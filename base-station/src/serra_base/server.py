@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """HTTP side of serra-base: ``GET /events`` (Server-Sent Events) and ``GET /health``.
 
 The laptop's ingest (and, for debugging, a browser or ``curl -N``) holds ``/events`` open
@@ -7,7 +10,7 @@ and gets what it missed from a buffer of the last 1,000 events. If the ``run_id`
 longer matches (serra-base restarted, so ``seq`` restarted too), it gets the whole buffer.
 A client with no ``Last-Event-ID`` gets live events only.
 
-Everything runs on the same asyncio loop as the scanner, so nothing here may block: a
+Everything runs on the same asyncio loop as the source, so nothing here may block: a
 client that can't keep up is disconnected instead of being waited for. It reconnects and
 catches up from the buffer.
 """
@@ -37,7 +40,6 @@ class Status:
     run_id: str
     source: str
     magic: int
-    company_id: int
     counts: dict[str, int]
     scanner: str = "starting"  # starting | up | down
     started: float = field(default_factory=time.monotonic)
@@ -149,7 +151,6 @@ async def _health(request: web.Request) -> web.Response:
         "run_id": s.run_id,
         "source": s.source,
         "scanner": s.scanner,
-        "company_id": s.company_id,
         "magic": s.magic,
         "uptime_s": int(time.monotonic() - s.started),
         "clients": request.app[HUB].clients,

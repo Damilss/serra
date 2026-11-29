@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Node picker row: "Viewing" dropdown, ← → stepper, which sound to simulate, and Simulate.
 
 import { pad } from '@/lib/format';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Brand colors for canvas drawing (serra_brand/README.md). CSS uses the same values as variables.
 
 export const C = {

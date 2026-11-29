@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The base station's start-up log on the welcome screen, revealed one line at a time.
 
 import { useEffect, useState } from 'react';
@@ -10,13 +13,13 @@ import { SerranetMark } from '../brand/Logos';
 
 const BOOT: [string, string, boolean?][] = [
   ['Serra base station 0.1.0 · Pi 5', 'ok'],
-  ['BLE scanner (bleak)', 'up'],
-  [`Filter company 0xFFFF · magic 0x${MESH_MAGIC.toString(16).toUpperCase()}`, 'set'],
+  ['LoRa receiver (SPI HAT)', 'up'],
+  [`Filter magic 0x${MESH_MAGIC.toString(16).toUpperCase()}`, 'set'],
   ['Dedup cache (src, msg_id)', 'ready'],
   ...NODES.flatMap((n): [string, string][] =>
     n.kind === 'field' ? [[`N${pad(n.num)} ${n.name}`, `${n.rssi} dBm`]] : [],
   ),
-  ['Local Wi-Fi SERRA-BASE', 'broadcasting'],
+  ['USB Ethernet link 10.12.194.1', 'up'],
   ['Serranet online', '5/5', true],
 ];
 

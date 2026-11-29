@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Test the int8 model on a simulated live stream, the way a node runs it.
 
 train.py scores isolated 1-second windows. A node instead slides its window along

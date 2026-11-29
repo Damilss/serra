@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Fictional terrain for the map and the welcome screen: a sum of Gaussian hills, drawn as contour
 // lines with marching squares.
 

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """CLI pipeline: the source-failure retry keeps the run (server, run_id, seq) alive."""
 
 import asyncio
@@ -47,9 +50,9 @@ def test_source_failure_retries_without_ending_the_run(monkeypatch, capsys):
     monkeypatch.setattr(cli, "_open_source", fake_open)
     monkeypatch.setattr(cli, "RETRY_S", 0.0)
 
-    args = cli._parse_args(["--source", "ble", "--host", "127.0.0.1", "--port", "0"])
+    args = cli._parse_args(["--source", "sim", "--host", "127.0.0.1", "--port", "0"])
     counts = dict.fromkeys(cli.COUNTERS, 0)
-    status = Status(run_id="r00001", source="ble", magic=0x5E, company_id=0xFFFF, counts=counts)
+    status = Status(run_id="r00001", source="sim", magic=0x5E, counts=counts)
 
     code = asyncio.run(cli._run(args, status, recorder=None))
 

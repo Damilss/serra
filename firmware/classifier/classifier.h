@@ -1,5 +1,7 @@
 /**
- * author: Tobias Halpern <62962933+TobiasH453@users.noreply.github.com>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-14
  * file: classifier.h
  *
@@ -7,7 +9,7 @@
  *
  * wraps the feature code (features.h), the int8 model (model_data.h) and
  * TensorFlow Lite Micro behind a plain C API, so firmware never touches C++
- * or the model's tensors. see docs/classifier-interface.md.
+ * or the model's tensors. see docs/architecture/classifier-interface.md.
  *
  * call everything from one core. nothing here blocks; classifier_poll() runs
  * at most one inference per call.

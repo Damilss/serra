@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Switches between the field dashboard (the production vision: a ranger's view of a wilderness
 // Serranet) and the venue demo (three nodes on a taped triangle, live trilateration).
 

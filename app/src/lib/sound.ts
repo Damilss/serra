@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The sound model behind simulated alerts. Loudness follows the wire format (firmware/mesh/packet.h,
 // base-station README): peak_level is a calibrated level in tenths of a dB (853 = 85.3 dB), on a
 // scale where the calibration tone reads 80 dB on every node.

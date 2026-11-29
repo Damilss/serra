@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Playwright end-to-end tests for the Next.js dashboard.
 //   npm run test:e2e         builds the app, serves it on :3100, runs Chromium desktop + phone
 //   npm run test:e2e:ui      interactive runner

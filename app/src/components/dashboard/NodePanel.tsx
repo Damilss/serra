@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Serranode panel: name and status, the device label and board, the last audio capture, and the
 // node's facts (location, battery, unique ID, link). Keyed on the selection so the swap animation
 // replays when the node changes.
@@ -11,7 +14,7 @@ import { BASE, coordStr, field, gridRef } from '@/lib/geo';
 import { currentAlert, useDashboard } from '@/lib/store';
 import { elevation } from '@/lib/terrain';
 import { SerraLogo, SerranodeLogo } from '../brand/Logos';
-import { PicoBoard } from './PicoBoard';
+import { NodeBoard } from './NodeBoard';
 import { Waveform } from './Waveform';
 
 function State({ sel }: { sel: number }) {
@@ -126,10 +129,9 @@ export function NodePanel() {
           <p>Listening for whistles, screams and calls for help. Please leave in place.</p>
         </div>
         <div className="board">
-          <PicoBoard tag={hex4(n.nodeId)} />
+          <NodeBoard tag={hex4(n.nodeId)} />
           <div className="board-caption">
-            <span>Pico 2 W · RP2350 · CYW43439 BLE</span>
-            <span>fw 0.1.0-arm</span>
+            <span>SerraNode · STM32U575 · LoRa</span>
           </div>
         </div>
       </div>
@@ -177,7 +179,7 @@ export function NodePanel() {
               <CopyId uid={n.uid} />
             </div>
             <span className="sub" id="p-nodeid">
-              Mesh ID {hex4(n.nodeId)} · from flash serial
+              Mesh ID {hex4(n.nodeId)} · from the board&apos;s unique ID
             </span>
           </dd>
         </div>

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The dashboard's data contract. The mock feed produces these today; the live feed (Supabase,
 // fed by the base-station decoder) will map its rows onto the same shapes.
 // Wire format: firmware/mesh/packet.h. Database: app/supabase/migrations.
@@ -22,9 +25,9 @@ export interface Serranode extends MapPoint {
   /** Display number: N01, N02, ... */
   num: number;
   name: string;
-  /** u16 mesh ID (mesh_pkt_t.src), derived from the flash serial. */
+  /** u16 mesh ID (mesh_pkt_t.src), derived from the MCU's unique ID. */
   nodeId: number;
-  /** Full flash serial, e.g. E6614C311B5A9F2D. */
+  /** Full device unique ID as hex. The mock values (e.g. E6614C311B5A9F2D) are made up. */
   uid: string;
   /** Battery percentage, from HEARTBEAT (payload proposed, not defined by firmware yet). */
   batt: number;
@@ -77,9 +80,9 @@ export interface Alert {
   uptime: number;
 }
 
-export type FieldGroup = 'ad' | 'hdr' | 'pl';
+export type FieldGroup = 'hdr' | 'pl';
 
-/** One field of an advertisement: its bytes on the air and the decoded value. */
+/** One field of a Serranet packet: its bytes as sent and the decoded value. */
 export interface PacketField {
   name: string;
   bytes: number[];
@@ -93,6 +96,6 @@ export interface Packet {
   src: number;
   time: Date;
   fields: PacketField[];
-  /** Advertising data length in bytes. */
+  /** Serranet packet length in bytes (header + payload). */
   size: number;
 }

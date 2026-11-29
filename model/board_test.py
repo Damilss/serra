@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Check the classifier on a Pico against the PC, and watch it listen.
 
 Flash firmware/tools/classifier_bench first (see its CMakeLists.txt), then:
@@ -75,7 +78,10 @@ def main() -> None:
     print(f"Features:  {int(report['features_us'][0]) / 1000:.2f} ms per 20 ms frame")
 
     if report.get("mic_bitstream") == ["1"]:
-        print("Mic:       bitstream fallback (this mic ignores WS; see firmware/audio/mic.h)")
+        print(
+            "Mic:       bitstream fallback "
+            "(this mic ignores WS; legacy I2S mic driver, removed in v0.5.3a)"
+        )
     else:
         print("Mic:       I2S")
 

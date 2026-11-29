@@ -1,5 +1,7 @@
 /**
- * author: Tobias Halpern <62962933+TobiasH453@users.noreply.github.com>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-14
  * file: features.h
  *
@@ -7,7 +9,7 @@
  * frames out.
  *
  * this wraps TFLM's audio microfrontend with the micro_speech settings. the
- * same file is compiled for the Pico and, as a shared library, for the
+ * same file is compiled into the node firmware and, as a shared library, for the
  * training pipeline (model/features.py), so the board sees exactly the
  * features the model was trained on. change anything here and the model
  * must be retrained.

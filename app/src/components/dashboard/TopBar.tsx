@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Top bar: brand lockup, Serranet status, sound toggle, rescuer mode toggle and the clock.
 
 import Link from 'next/link';

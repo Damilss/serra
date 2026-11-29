@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The dashboard's sound model (src/lib/sound.ts) must stay consistent with the wire format and with physics:
 // peak_level in tenths of a dB (i16), every reported level above the wake trigger, the calling
 // node loudest, and levels falling with distance.

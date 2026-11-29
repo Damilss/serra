@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Fetch the non-speech datasets: screams and background noise.
 
 - Nonspeech7k (Zenodo 6967442, CC-BY 4.0): human non-speech sounds. "screaming" feeds the

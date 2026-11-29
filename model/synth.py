@@ -1,6 +1,9 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Synthetic audio: whistles to bootstrap the whistle class, and noise for backgrounds.
 
-Synthetic whistles stand in until we have real takes through the INMP441. They cover the
+Synthetic whistles stand in until we have real takes through a node's mic. They cover the
 ground a real whistle covers (pea whistles with a trill, pealess multi-tone whistles, mouth
 whistling) so the first model has something to learn, but real recordings should replace
 most of them: see README.md.
