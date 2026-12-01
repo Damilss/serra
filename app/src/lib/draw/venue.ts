@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Venue floor-plan renderer (canvas) for the /demo page.
 //
 // Per call, the timeline is: the sound spreads from the caller (slowed down so it can be followed),

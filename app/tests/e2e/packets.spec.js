@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The packet view must show exactly the bytes the firmware sends (firmware/mesh/packet.h):
 // magic 0x5E, little-endian fields, peak_level as an i16 in tenths of a dB.
 

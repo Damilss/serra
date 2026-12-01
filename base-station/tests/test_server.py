@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """HTTP side: /events (SSE framing, resume, slow clients) and /health. No network needed."""
 
 import asyncio
@@ -13,7 +16,7 @@ RUN = "abc123"
 
 def _status(**kw) -> Status:
     counts = {"adverts": 3, "packets": 1, "duplicates": 2}
-    return Status(run_id=RUN, source="sim", magic=0x5E, company_id=0xFFFF, counts=counts, **kw)
+    return Status(run_id=RUN, source="sim", magic=0x5E, counts=counts, **kw)
 
 
 def _event(seq: int) -> str:
@@ -138,7 +141,6 @@ def test_health():
         "run_id": RUN,
         "source": "sim",
         "scanner": "up",
-        "company_id": 65535,
         "magic": 94,
         "uptime_s": 0,
         "clients": 0,

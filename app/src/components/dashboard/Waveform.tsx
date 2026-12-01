@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Bar waveform of the selected node's last audio capture, with the wake trigger line. The bars of the
 // most recent call it heard rise above the line, taller the louder it heard it.
 

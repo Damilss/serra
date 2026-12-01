@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 #
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+#
 # File: base-station/deploy/setup-pi.sh
 # Date: 2026-11-14
 #
@@ -12,9 +15,13 @@
 #
 # Safe to re-run: it re-syncs, re-renders the unit and restarts the service.
 #
+# NOT DEPLOYABLE YET: the unit's ExecStart is commented out until the LoRa source
+# exists (see deploy/serra-base.service), so an install currently stops with an
+# error at `systemctl restart`. BLE support has been removed.
+#
 # --uninstall stops and disables the service and removes the unit. It keeps
-# captures/ (recordings), .venv and your bluetooth group membership, so a later
-# install picks up where this left off. Also safe to re-run.
+# captures/ (recordings) and .venv, so a later install picks up where this left
+# off. Also safe to re-run.
 #
 # Usage:
 #   sudo deploy/setup-pi.sh
@@ -51,9 +58,8 @@ uninstall() {
 	run systemctl disable --now "$UNIT"
 	run rm -f "$UNIT_DST"
 	run systemctl daemon-reload
-	notice "removed $UNIT. Kept captures/, .venv and the bluetooth group."
-	echo "  reinstall:                 sudo $0"
-	echo "  leave the bluetooth group: sudo gpasswd -d ${SUDO_USER:-<user>} bluetooth"
+	notice "removed $UNIT. Kept captures/ and .venv."
+	echo "  reinstall: sudo $0"
 }
 
 USAGE="usage: sudo $0 [--uninstall]"
@@ -102,12 +108,13 @@ notice "user $SVC_USER, checkout $BASE_DIR, uv $UV"
 run sudo -u "$SVC_USER" -H "$UV" sync --frozen --no-dev --project "$BASE_DIR"
 run sudo -u "$SVC_USER" mkdir -p "$BASE_DIR/captures"
 
-# Bluetooth scanning over D-Bus is allowed for the bluetooth group.
-if getent group bluetooth >/dev/null; then
-	run usermod -aG bluetooth "$SVC_USER"
-else
-	notice "no bluetooth group; is BlueZ installed? (sudo apt install bluez)"
-fi
+# TODO(lora): SPI LoRa HAT setup, planned and NOT implemented (module TBD):
+#   - enable SPI: add `dtparam=spi=on` to /boot/firmware/config.txt (or
+#     `raspi-config nonint do_spi 0`), which needs a reboot to create /dev/spidev0.*
+#   - add $SVC_USER to the `spi` and `gpio` groups (usermod -aG spi,gpio), so the
+#     service can open /dev/spidev0.* and the HAT's reset/IRQ lines on /dev/gpiochip*
+#   - matching SupplementaryGroups=spi gpio in deploy/serra-base.service
+#   - the HAT's chip-select, reset and DIO/IRQ pins depend on the module chosen
 
 # Render the unit with this Pi's user and paths.
 if [[ "$DRY_RUN" == 1 ]]; then

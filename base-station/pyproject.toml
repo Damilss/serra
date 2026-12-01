@@ -1,12 +1,12 @@
 [project]
 name = "serra-base"
-version = "0.2.0"
-description = "Serra base station: scans the Serranet over BLE, decodes and deduplicates packets"
+version = "0.3.0"
+description = "Serra base station: decodes and deduplicates Serranet packets and serves them as JSON events (LoRa receive planned)"
 readme = "README.md"
+license = "LicenseRef-Serra-Proprietary"
 requires-python = ">=3.13"
 dependencies = [
     "aiohttp>=3.9",
-    "bleak>=1.0",
 ]
 
 [project.scripts]

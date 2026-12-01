@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Fetch the slice of the Multilingual Spoken Words Corpus (MSWC) that Serra needs.
 
 MSWC (MLCommons, CC-BY 4.0) is ~28 GB of English Opus clips split into alphabetically

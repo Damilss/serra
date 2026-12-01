@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Shared test setup: every test fails if the page throws an uncaught error or logs a console error.
 
 import { test as base, expect } from '@playwright/test';

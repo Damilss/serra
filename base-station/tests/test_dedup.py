@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 from serra_base.dedup import Dedup
 
 

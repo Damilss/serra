@@ -1,11 +1,15 @@
-// Live link to the base-station decoder (serra-base on the Pi 5, branch base-station).
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+// Live link to the base-station decoder (serra-base on the Pi 5, in base-station/). The Pi receives
+// Serranet packets through its LoRa HAT and reaches the laptop over a USB Ethernet link.
 //
 // serra-base serves every decoded, deduplicated Serranet packet as Server-Sent Events on
 // GET /events and its status on GET /health, port 8080, with CORS open, so the browser connects to
 // it directly. Contract: base-station/README.md, "Output: event stream".
 //
 // Over the USB cable the Pi is always 10.12.194.1. With no Pi, run `npm run mock:decoder` (or
-// serra-base --source sim / ble on the laptop) and use localhost.
+// serra-base --source sim on the laptop) and use localhost.
 
 import type { AlertClass } from './types';
 
@@ -16,7 +20,7 @@ export const LOCAL_URL = 'http://localhost:8080';
 export interface DecoderEvent {
   run_id: string;
   seq: number;
-  /** Pi monotonic clock when the advert arrived, ms. Same clock for every node: use it for grouping. */
+  /** Pi monotonic clock when the packet arrived, ms. Same clock for every node: use it for grouping. */
   t_ms: number;
   rssi: number | null;
   raw: string;
@@ -72,7 +76,7 @@ export function normaliseUrl(input: string): string | null {
  *
  * On a drop it reconnects from scratch after 2 s rather than letting EventSource resume with
  * Last-Event-ID: a resume replays buffered packets, which would come back as calls that happened
- * minutes ago. Missing a few seconds during a cable blip is the better trade on stage.
+ * minutes ago. Missing a few seconds during a cable blip is the better trade for a live view.
  */
 export function connectDecoder(
   base: string,

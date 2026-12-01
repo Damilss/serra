@@ -1,0 +1,22 @@
+# Altium Designer local noise. Release outputs are committed explicitly under
+# boards/<board>/releases/<rev>/, never from "Project Outputs for <project>/".
+
+# local history and preview caches
+History/
+__Previews/
+
+# generated per project (logs, OutJob scratch output)
+Project Logs for */
+Project Outputs for */
+
+# preview and structure caches
+*.PcbDocPreview
+*.SchDocPreview
+*.PrjPcbStructure
+
+# logs
+*.LOG
+
+# lock files (Office / LibreOffice, e.g. an open BOM spreadsheet)
+~$*
+.~lock*

@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Welcome background: slowly drifting topo lines, a few listening nodes, and one node calling
 // (the single Flare on the page) with rings carrying outward.
 

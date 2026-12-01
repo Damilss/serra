@@ -1,5 +1,9 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The Serranet layout: where the nodes are, which ones can hear each other, and map maths.
-// Mock data: positions, IDs and battery match app/supabase/seed.sql.
+// Mock data: positions, IDs and battery match app/supabase/seed.sql. The `uid` strings are made-up
+// placeholders, not real device IDs.
 
 import { pad } from './format';
 import type { MapPoint, MeshNode, Serranode } from './types';
@@ -80,7 +84,7 @@ export const field = (i: number) => NODES[i] as Serranode;
 /** "N03" for index 3. */
 export const nn = (i: number) => `N${pad(field(i).num)}`;
 
-/** Serranet graph: pairs of NODES indexes that are in BLE range of each other. */
+/** Serranet graph: pairs of NODES indexes that are in LoRa range of each other. */
 export const LINKS: [number, number][] = [
   [0, 1],
   [1, 2],

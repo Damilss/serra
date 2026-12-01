@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Rescuer mode (phone, daylight): the open alert with bearing and distance from the ranger station,
 // a relaying card while the alert hops in, or the all-clear card.
 

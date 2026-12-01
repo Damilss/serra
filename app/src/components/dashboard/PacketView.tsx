@@ -1,7 +1,10 @@
 'use client';
 
-// Serranet packets: the bytes of one advertisement colored by field group, the field-by-field decode,
-// and the log. Click a log row to pin it; "Resume live" follows new packets again.
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+// Serranet packets: the bytes of one packet colored by field group (header, payload), the
+// field-by-field decode, and the log. Click a log row to pin it; "Resume live" follows new packets again.
 
 import { C } from '@/lib/brand';
 import { hex2, hms } from '@/lib/format';
@@ -15,7 +18,7 @@ export function PacketView() {
   const pinPacket = useDashboard((s) => s.pinPacket);
   const p = shownPacket({ packets, pinnedId });
   if (!p) return null;
-  const col = { ad: C.stone, hdr: C.moss, pl: p.kind === 'alert' ? C.flare : C.fog };
+  const col = { hdr: C.moss, pl: p.kind === 'alert' ? C.flare : C.fog };
 
   return (
     <section className="card" aria-labelledby="pk-h">
@@ -46,9 +49,9 @@ export function PacketView() {
         <dl className="decode" id="decode">
           <dt>packet</dt>
           <dd>
-            {p.kind === 'alert' ? 'ALERT' : 'HEARTBEAT'} · {p.size} B advertising data · {hms(p.time)}
+            {p.kind === 'alert' ? 'ALERT' : 'HEARTBEAT'} · {p.size} B Serranet packet · {hms(p.time)}
           </dd>
-          {p.fields.slice(3).map((f) => (
+          {p.fields.map((f) => (
             <Row key={f.name} name={f.name} val={f.val} />
           ))}
         </dl>

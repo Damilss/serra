@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Small formatting helpers shared by the components and the canvas drawing.
 
 export const pad = (v: number | string) => String(v).padStart(2, '0');

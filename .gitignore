@@ -29,3 +29,6 @@ base-station/captures/*
 !base-station/captures/sample.ndjson
 # vscode: per-machine settings (extensions.json stays shared)
 .vscode/settings.json
+
+# cmake: per-developer presets (CMakePresets.json stays shared)
+CMakeUserPresets.json

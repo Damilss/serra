@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Build the feature datasets: data/features/{train,dev,test}.npz.
 
 Every example is one second of audio as the node would hear it, turned into the 49 x 40

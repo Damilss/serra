@@ -1,7 +1,11 @@
-"""Sources of raw advertisements: BLE radio, simulator, or a recorded capture.
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+"""Sources of raw packets: simulator today; a LoRa receiver and a recorded capture planned.
 
 Every source is an async iterator of `Advert`, so the rest of the pipeline can't
-tell a real radio from a simulation.
+tell a real radio from a simulation. (`Advert` is a leftover name from the BLE
+prototype; renaming it to a transport-neutral frame type is a follow-up.)
 """
 
 import time
@@ -11,10 +15,10 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class Advert:
-    """One advertisement's manufacturer data under our company ID (company ID stripped)."""
+    """One received Serranet packet, as raw bytes, plus what the radio said about it."""
 
     t_ms: int  # monotonic receive time, ms
-    addr: str  # sender's BLE address (or a fake one for sim)
+    addr: str  # last-hop sender identifier from the radio (a fake one for sim)
     rssi: int | None
     data: bytes  # starts at the magic byte
 

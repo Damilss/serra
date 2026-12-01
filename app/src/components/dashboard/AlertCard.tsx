@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // The Fog alert card for the open alert. Hidden while the alert is still relaying.
 
 import { CLS, readings } from '@/lib/alerts';

@@ -1,4 +1,7 @@
-"""serra-base CLI: scan (or simulate) the Serranet, decode, dedup, serve JSON events.
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+"""serra-base CLI: receive (today: simulate) the Serranet, decode, dedup, serve JSON events.
 
 Events are served over HTTP (``GET /events`` as SSE, ``GET /health``) and also printed to
 stdout as NDJSON, one per unique packet; status and counters go to stderr.
@@ -21,7 +24,7 @@ from serra_base.sources import Source
 
 COUNTERS = ("adverts", "packets", "duplicates", "bad_magic", "too_short", "unknown_type")
 STATS_INTERVAL_S = 10.0
-# After the source fails (Bluetooth off, adapter unplugged), wait this long and reopen it.
+# After the source fails (e.g. the radio is lost), wait this long and reopen it.
 # The server, run_id, seq and dedup stay up meanwhile, and /health reports scanner "down".
 RETRY_S = 5.0
 
@@ -32,12 +35,9 @@ def _int(s: str) -> int:
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="serra-base", description=__doc__)
-    p.add_argument("--source", choices=("ble", "sim"), default="ble")
+    p.add_argument("--source", choices=("sim",), default="sim")
     p.add_argument(
         "--magic", type=_int, default=protocol.MAGIC, help="magic byte (default 0x%(default)02x)"
-    )
-    p.add_argument(
-        "--company-id", type=_int, default=protocol.COMPANY_ID, help="BLE company ID (ble only)"
     )
     p.add_argument("-v", "--verbose", action="store_true", help="log dropped adverts to stderr")
     p.add_argument("--record", metavar="FILE", help="append raw adverts to an NDJSON capture")
@@ -70,21 +70,11 @@ async def _print_stats(counts: dict[str, int]) -> None:
 def _open_source(
     args: argparse.Namespace, status: Status
 ) -> tuple[Source, tuple[type[BaseException], ...]]:
-    """Return the source and the exceptions that mean it failed (e.g. no Bluetooth)."""
-    if args.source == "sim":
-        from serra_base.sources import sim
+    """Return the source and the exceptions that mean it failed (e.g. a lost radio)."""
+    from serra_base.sources import sim
 
-        status.scanner = "up"
-        return sim.run(magic=args.magic, seed=args.seed, interval_s=args.interval), ()
-
-    from bleak.exc import BleakError
-
-    from serra_base.sources import ble
-
-    def on_state(state: str) -> None:
-        status.scanner = state
-
-    return ble.scan(company_id=args.company_id, on_state=on_state), (BleakError, OSError)
+    status.scanner = "up"
+    return sim.run(magic=args.magic, seed=args.seed, interval_s=args.interval), ()
 
 
 async def _run(args: argparse.Namespace, status: Status, recorder: Recorder | None) -> int:
@@ -166,13 +156,9 @@ def main(argv: list[str] | None = None) -> int:
         run_id=run_id,
         source=args.source,
         magic=args.magic,
-        company_id=args.company_id,
         counts=counts,
     )
-    _log(
-        f"run_id={run_id} source={args.source} magic=0x{args.magic:02x} "
-        f"company_id=0x{args.company_id:04x}"
-    )
+    _log(f"run_id={run_id} source={args.source} magic=0x{args.magic:02x}")
     # Open the capture before starting, so a bad path is a one-line error, not a traceback.
     try:
         recorder = Recorder(args.record) if args.record else None

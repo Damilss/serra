@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Side panel of the venue demo: the located call (estimate, uncertainty, each node's reading against
 // the fit), the live decoder link, the setup for the venue, and the log of calls.
 

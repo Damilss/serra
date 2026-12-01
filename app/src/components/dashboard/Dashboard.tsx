@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Dashboard shell. Ops mode (desktop): top bar, stat tiles, alert card, node picker, then the map,
 // replay, feed and packets beside the Serranode panel. Rescuer mode (phone): one daylight card.
 //

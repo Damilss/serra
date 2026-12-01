@@ -1,4 +1,4 @@
-# clangd config for the Pico 2 W (RP2350, Arm Cortex-M33) firmware.
+# clangd config for the STM32U575 (Arm Cortex-M33 with FPU) node firmware.
 # Docs: https://clangd.llvm.org/config
 #
 # clangd parses with clang but treats arm-none-eabi-gcc as the compiler, which
@@ -8,23 +8,26 @@
 #     --query-driver=**/arm-none-eabi-gcc*
 # (VS Code: "clangd.arguments" setting; Neovim: lspconfig cmd).
 # Don't add --target=... here: gcc rejects it, which breaks --query-driver.
+#
+# HAL/CMSIS headers come from the pinned STM32CubeU5 checkout via the CMake build's
+# compile_commands.json; until that build exists (firmware/cmake/README.md), clangd
+# can't resolve them.
 
 CompileFlags:
-  # Once the Pico SDK CMake build exists, its compile_commands.json is used and the
-  # flags below are layered on top. Until then clangd falls back to these alone.
-  CompilationDatabase: firmware/build
+  # Once the CMake build exists (preset nucleo-debug), its compile_commands.json is
+  # used and the flags below are layered on top. Until then clangd falls back to these alone.
+  CompilationDatabase: firmware/build/nucleo-debug
   Compiler: arm-none-eabi-gcc
   Add:
-    # Target: RP2350 Arm side (matches the Pico SDK's rp2350-arm-s platform)
+    # Target: STM32U575 (Cortex-M33, single-precision FPU, hard-float ABI)
     - -mcpu=cortex-m33
     - -mthumb
-    - -march=armv8-m.main+fp+dsp
-    - -mfloat-abi=softfp
     - -mfpu=fpv5-sp-d16
-    # Language + chip defines
+    - -mfloat-abi=hard
+    # Language + chip defines (as the STM32CubeU5 HAL expects)
     - -std=gnu11
-    - -DPICO_RP2350=1
-    - -DPICO_PLATFORM=rp2350-arm-s
+    - -DSTM32U575xx
+    - -DUSE_HAL_DRIVER
     # Warnings
     - -Wall
     - -Wextra

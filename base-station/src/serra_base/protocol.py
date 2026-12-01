@@ -1,12 +1,14 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Serranet wire format: decode and encode the packets nodes broadcast.
 
 Mirrors firmware/mesh/packet.h. The packet format is a team contract: a change here
 follows CONTRIBUTING's packet-format contract (firmware, base station, README and the
 Supabase migration change in the same PR).
 
-Input is the manufacturer data of one BLE advertisement under company ID 0xFFFF, with
-the company ID already stripped (bleak does this), so it starts at the magic byte.
-Everything is little-endian.
+Input is the raw bytes of one Serranet packet as handed over by a source, starting at
+the magic byte. Everything is little-endian.
 """
 
 import struct
@@ -14,7 +16,6 @@ from dataclasses import dataclass
 
 # Pinned to packet.h; tests/test_protocol.py reads that file and fails if any differ.
 MAGIC = 0x5E  # MESH_MAGIC
-COMPANY_ID = 0xFFFF  # MESH_COMPANY_ID
 DST_BROADCAST = 0xFFFF  # MESH_DST_BROADCAST
 TTL_INITIAL = 4  # MESH_TTL_DEFAULT: the ttl every packet starts with, so hops = 4 - ttl
 

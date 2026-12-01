@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Tactical map: canvas (lib/draw/map.ts) with HUD overlays. The canvas redraws every frame from the
 // store via getState(), so React only re-renders the HUD when the map tag changes.
 

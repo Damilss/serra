@@ -1,5 +1,7 @@
 /**
- * author: Tobias Halpern <62962933+TobiasH453@users.noreply.github.com>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-14
  * file: classifier.cc
  *

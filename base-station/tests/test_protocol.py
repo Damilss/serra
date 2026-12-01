@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 import json
 import re
 from pathlib import Path
@@ -110,7 +113,6 @@ PACKET_H = Path(__file__).resolve().parents[2] / "firmware" / "mesh" / "packet.h
 # every packet starts with, so hops = TTL_INITIAL - ttl.
 PINNED = {
     "MESH_MAGIC": protocol.MAGIC,
-    "MESH_COMPANY_ID": protocol.COMPANY_ID,
     "MESH_DST_BROADCAST": protocol.DST_BROADCAST,
     "MESH_TTL_DEFAULT": protocol.TTL_INITIAL,
     "MESH_TYPE_ALERT": protocol.TYPE_ALERT,

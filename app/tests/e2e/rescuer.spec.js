@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Phone width: the dashboard opens in rescuer mode (runs in the "phone" project and on desktop).
 
 import { test, expect } from './fixtures.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Turns on the repo-wide git hooks in app/.husky (runs on `npm install`, via "prepare").
 //
 // Husky sets git's core.hooksPath, which applies to the whole repository, so the hooks

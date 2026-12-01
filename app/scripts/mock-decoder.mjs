@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+//
 // Stand-in for the base-station decoder (serra-base), for rehearsing the /demo page with no Pi and
-// no Picos. Serves the same GET /events (SSE) and GET /health as serra-base on the Pi
+// no nodes. Serves the same GET /events (SSE) and GET /health as serra-base on the Pi
 // (base-station/README.md, "Output: event stream"), with three Serranodes on a triangle.
 //
 // Every few seconds a call happens at a random spot in the triangle (or at a taped mark), and each
@@ -171,7 +174,6 @@ const server = http.createServer((req, res) => {
         run_id: runId,
         source: 'mock',
         scanner: 'up',
-        company_id: 0xffff,
         magic: 0x5e,
         uptime_s: Math.floor((Date.now() - started) / 1000),
         clients: clients.size,

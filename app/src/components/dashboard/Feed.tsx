@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Alert feed, newest first, with per-alert actions.
 
 import { CLS, STATUS_LABEL, srcPeak } from '@/lib/alerts';

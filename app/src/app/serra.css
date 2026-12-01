@@ -1,4 +1,8 @@
 /*
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ */
+/*
  * Serra dashboard styles, carried over from the original HTML design mockup.
  * Class names match the components in src/components. Brand tokens are the CSS variables on :root;
  * the same colors are exposed to Tailwind in globals.css (bg-night, text-flare, ...).
@@ -1246,7 +1250,7 @@ input[type='range'] {
   background: transparent;
   border: 1.5px solid var(--fog);
 }
-/* Pico 2 W illustration with the node label and the status LED */
+/* SerraNode board illustration with the node label and the status LED */
 .device {
   padding: 18px 20px 16px;
   border-bottom: 1px solid var(--line-2);

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Run the int8 model over a recording, the way a node would hear it.
 
 Slides a 1-second window along the file in ~250 ms steps, with the feature extractor

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 import type { Metadata, Viewport } from 'next';
 // Fonts are bundled from npm (no Google Fonts request), so the dashboard works with no internet.
 import '@fontsource-variable/instrument-sans';

@@ -1,6 +1,7 @@
 /**
- * authors: Emilio Scott <milii76@outlook.com>,
- *			Elias Santillan <emsantil@calpoly.edu>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-14
  * file: console.h
  *

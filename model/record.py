@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Record training audio through the INMP441, from a Pico running mic_capture.
 
 Flash firmware/tools/mic_capture first (see README.md), plug the Pico in, then:

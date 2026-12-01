@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Replay scrubber under the map: play / pause, position, event marks and "Back to live".
 
 import { DETECT } from '@/lib/alerts';

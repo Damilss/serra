@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Drop repeat copies of the same packet, keyed by ``(src, msg_id)``.
 
 A flooding mesh delivers one alert to the base several times, once per path. The first

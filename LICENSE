@@ -1,674 +1,811 @@
-                    GNU GENERAL PUBLIC LICENSE
-                       Version 3, 29 June 2007
-
- Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
-
-                            Preamble
-
-  The GNU General Public License is a free, copyleft license for
-software and other kinds of works.
-
-  The licenses for most software and other practical works are designed
-to take away your freedom to share and change the works.  By contrast,
-the GNU General Public License is intended to guarantee your freedom to
-share and change all versions of a program--to make sure it remains free
-software for all its users.  We, the Free Software Foundation, use the
-GNU General Public License for most of our software; it applies also to
-any other work released this way by its authors.  You can apply it to
-your programs, too.
-
-  When we speak of free software, we are referring to freedom, not
-price.  Our General Public Licenses are designed to make sure that you
-have the freedom to distribute copies of free software (and charge for
-them if you wish), that you receive source code or can get it if you
-want it, that you can change the software or use pieces of it in new
-free programs, and that you know you can do these things.
-
-  To protect your rights, we need to prevent others from denying you
-these rights or asking you to surrender the rights.  Therefore, you have
-certain responsibilities if you distribute copies of the software, or if
-you modify it: responsibilities to respect the freedom of others.
-
-  For example, if you distribute copies of such a program, whether
-gratis or for a fee, you must pass on to the recipients the same
-freedoms that you received.  You must make sure that they, too, receive
-or can get the source code.  And you must show them these terms so they
-know their rights.
-
-  Developers that use the GNU GPL protect your rights with two steps:
-(1) assert copyright on the software, and (2) offer you this License
-giving you legal permission to copy, distribute and/or modify it.
-
-  For the developers' and authors' protection, the GPL clearly explains
-that there is no warranty for this free software.  For both users' and
-authors' sake, the GPL requires that modified versions be marked as
-changed, so that their problems will not be attributed erroneously to
-authors of previous versions.
-
-  Some devices are designed to deny users access to install or run
-modified versions of the software inside them, although the manufacturer
-can do so.  This is fundamentally incompatible with the aim of
-protecting users' freedom to change the software.  The systematic
-pattern of such abuse occurs in the area of products for individuals to
-use, which is precisely where it is most unacceptable.  Therefore, we
-have designed this version of the GPL to prohibit the practice for those
-products.  If such problems arise substantially in other domains, we
-stand ready to extend this provision to those domains in future versions
-of the GPL, as needed to protect the freedom of users.
-
-  Finally, every program is threatened constantly by software patents.
-States should not allow patents to restrict development and use of
-software on general-purpose computers, but in those that do, we wish to
-avoid the special danger that patents applied to a free program could
-make it effectively proprietary.  To prevent this, the GPL assures that
-patents cannot be used to render the program non-free.
-
-  The precise terms and conditions for copying, distribution and
-modification follow.
-
-                       TERMS AND CONDITIONS
-
-  0. Definitions.
-
-  "This License" refers to version 3 of the GNU General Public License.
-
-  "Copyright" also means copyright-like laws that apply to other kinds of
-works, such as semiconductor masks.
-
-  "The Program" refers to any copyrightable work licensed under this
-License.  Each licensee is addressed as "you".  "Licensees" and
-"recipients" may be individuals or organizations.
-
-  To "modify" a work means to copy from or adapt all or part of the work
-in a fashion requiring copyright permission, other than the making of an
-exact copy.  The resulting work is called a "modified version" of the
-earlier work or a work "based on" the earlier work.
-
-  A "covered work" means either the unmodified Program or a work based
-on the Program.
-
-  To "propagate" a work means to do anything with it that, without
-permission, would make you directly or secondarily liable for
-infringement under applicable copyright law, except executing it on a
-computer or modifying a private copy.  Propagation includes copying,
-distribution (with or without modification), making available to the
-public, and in some countries other activities as well.
-
-  To "convey" a work means any kind of propagation that enables other
-parties to make or receive copies.  Mere interaction with a user through
-a computer network, with no transfer of a copy, is not conveying.
-
-  An interactive user interface displays "Appropriate Legal Notices"
-to the extent that it includes a convenient and prominently visible
-feature that (1) displays an appropriate copyright notice, and (2)
-tells the user that there is no warranty for the work (except to the
-extent that warranties are provided), that licensees may convey the
-work under this License, and how to view a copy of this License.  If
-the interface presents a list of user commands or options, such as a
-menu, a prominent item in the list meets this criterion.
-
-  1. Source Code.
-
-  The "source code" for a work means the preferred form of the work
-for making modifications to it.  "Object code" means any non-source
-form of a work.
-
-  A "Standard Interface" means an interface that either is an official
-standard defined by a recognized standards body, or, in the case of
-interfaces specified for a particular programming language, one that
-is widely used among developers working in that language.
-
-  The "System Libraries" of an executable work include anything, other
-than the work as a whole, that (a) is included in the normal form of
-packaging a Major Component, but which is not part of that Major
-Component, and (b) serves only to enable use of the work with that
-Major Component, or to implement a Standard Interface for which an
-implementation is available to the public in source code form.  A
-"Major Component", in this context, means a major essential component
-(kernel, window system, and so on) of the specific operating system
-(if any) on which the executable work runs, or a compiler used to
-produce the work, or an object code interpreter used to run it.
-
-  The "Corresponding Source" for a work in object code form means all
-the source code needed to generate, install, and (for an executable
-work) run the object code and to modify the work, including scripts to
-control those activities.  However, it does not include the work's
-System Libraries, or general-purpose tools or generally available free
-programs which are used unmodified in performing those activities but
-which are not part of the work.  For example, Corresponding Source
-includes interface definition files associated with source files for
-the work, and the source code for shared libraries and dynamically
-linked subprograms that the work is specifically designed to require,
-such as by intimate data communication or control flow between those
-subprograms and other parts of the work.
-
-  The Corresponding Source need not include anything that users
-can regenerate automatically from other parts of the Corresponding
-Source.
-
-  The Corresponding Source for a work in source code form is that
-same work.
-
-  2. Basic Permissions.
-
-  All rights granted under this License are granted for the term of
-copyright on the Program, and are irrevocable provided the stated
-conditions are met.  This License explicitly affirms your unlimited
-permission to run the unmodified Program.  The output from running a
-covered work is covered by this License only if the output, given its
-content, constitutes a covered work.  This License acknowledges your
-rights of fair use or other equivalent, as provided by copyright law.
-
-  You may make, run and propagate covered works that you do not
-convey, without conditions so long as your license otherwise remains
-in force.  You may convey covered works to others for the sole purpose
-of having them make modifications exclusively for you, or provide you
-with facilities for running those works, provided that you comply with
-the terms of this License in conveying all material for which you do
-not control copyright.  Those thus making or running the covered works
-for you must do so exclusively on your behalf, under your direction
-and control, on terms that prohibit them from making any copies of
-your copyrighted material outside their relationship with you.
-
-  Conveying under any other circumstances is permitted solely under
-the conditions stated below.  Sublicensing is not allowed; section 10
-makes it unnecessary.
-
-  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
-
-  No covered work shall be deemed part of an effective technological
-measure under any applicable law fulfilling obligations under article
-11 of the WIPO copyright treaty adopted on 20 December 1996, or
-similar laws prohibiting or restricting circumvention of such
-measures.
-
-  When you convey a covered work, you waive any legal power to forbid
-circumvention of technological measures to the extent such circumvention
-is effected by exercising rights under this License with respect to
-the covered work, and you disclaim any intention to limit operation or
-modification of the work as a means of enforcing, against the work's
-users, your or third parties' legal rights to forbid circumvention of
-technological measures.
-
-  4. Conveying Verbatim Copies.
-
-  You may convey verbatim copies of the Program's source code as you
-receive it, in any medium, provided that you conspicuously and
-appropriately publish on each copy an appropriate copyright notice;
-keep intact all notices stating that this License and any
-non-permissive terms added in accord with section 7 apply to the code;
-keep intact all notices of the absence of any warranty; and give all
-recipients a copy of this License along with the Program.
-
-  You may charge any price or no price for each copy that you convey,
-and you may offer support or warranty protection for a fee.
-
-  5. Conveying Modified Source Versions.
-
-  You may convey a work based on the Program, or the modifications to
-produce it from the Program, in the form of source code under the
-terms of section 4, provided that you also meet all of these conditions:
-
-    a) The work must carry prominent notices stating that you modified
-    it, and giving a relevant date.
-
-    b) The work must carry prominent notices stating that it is
-    released under this License and any conditions added under section
-    7.  This requirement modifies the requirement in section 4 to
-    "keep intact all notices".
-
-    c) You must license the entire work, as a whole, under this
-    License to anyone who comes into possession of a copy.  This
-    License will therefore apply, along with any applicable section 7
-    additional terms, to the whole of the work, and all its parts,
-    regardless of how they are packaged.  This License gives no
-    permission to license the work in any other way, but it does not
-    invalidate such permission if you have separately received it.
-
-    d) If the work has interactive user interfaces, each must display
-    Appropriate Legal Notices; however, if the Program has interactive
-    interfaces that do not display Appropriate Legal Notices, your
-    work need not make them do so.
-
-  A compilation of a covered work with other separate and independent
-works, which are not by their nature extensions of the covered work,
-and which are not combined with it such as to form a larger program,
-in or on a volume of a storage or distribution medium, is called an
-"aggregate" if the compilation and its resulting copyright are not
-used to limit the access or legal rights of the compilation's users
-beyond what the individual works permit.  Inclusion of a covered work
-in an aggregate does not cause this License to apply to the other
-parts of the aggregate.
-
-  6. Conveying Non-Source Forms.
-
-  You may convey a covered work in object code form under the terms
-of sections 4 and 5, provided that you also convey the
-machine-readable Corresponding Source under the terms of this License,
-in one of these ways:
-
-    a) Convey the object code in, or embodied in, a physical product
-    (including a physical distribution medium), accompanied by the
-    Corresponding Source fixed on a durable physical medium
-    customarily used for software interchange.
-
-    b) Convey the object code in, or embodied in, a physical product
-    (including a physical distribution medium), accompanied by a
-    written offer, valid for at least three years and valid for as
-    long as you offer spare parts or customer support for that product
-    model, to give anyone who possesses the object code either (1) a
-    copy of the Corresponding Source for all the software in the
-    product that is covered by this License, on a durable physical
-    medium customarily used for software interchange, for a price no
-    more than your reasonable cost of physically performing this
-    conveying of source, or (2) access to copy the
-    Corresponding Source from a network server at no charge.
-
-    c) Convey individual copies of the object code with a copy of the
-    written offer to provide the Corresponding Source.  This
-    alternative is allowed only occasionally and noncommercially, and
-    only if you received the object code with such an offer, in accord
-    with subsection 6b.
-
-    d) Convey the object code by offering access from a designated
-    place (gratis or for a charge), and offer equivalent access to the
-    Corresponding Source in the same way through the same place at no
-    further charge.  You need not require recipients to copy the
-    Corresponding Source along with the object code.  If the place to
-    copy the object code is a network server, the Corresponding Source
-    may be on a different server (operated by you or a third party)
-    that supports equivalent copying facilities, provided you maintain
-    clear directions next to the object code saying where to find the
-    Corresponding Source.  Regardless of what server hosts the
-    Corresponding Source, you remain obligated to ensure that it is
-    available for as long as needed to satisfy these requirements.
-
-    e) Convey the object code using peer-to-peer transmission, provided
-    you inform other peers where the object code and Corresponding
-    Source of the work are being offered to the general public at no
-    charge under subsection 6d.
-
-  A separable portion of the object code, whose source code is excluded
-from the Corresponding Source as a System Library, need not be
-included in conveying the object code work.
-
-  A "User Product" is either (1) a "consumer product", which means any
-tangible personal property which is normally used for personal, family,
-or household purposes, or (2) anything designed or sold for incorporation
-into a dwelling.  In determining whether a product is a consumer product,
-doubtful cases shall be resolved in favor of coverage.  For a particular
-product received by a particular user, "normally used" refers to a
-typical or common use of that class of product, regardless of the status
-of the particular user or of the way in which the particular user
-actually uses, or expects or is expected to use, the product.  A product
-is a consumer product regardless of whether the product has substantial
-commercial, industrial or non-consumer uses, unless such uses represent
-the only significant mode of use of the product.
-
-  "Installation Information" for a User Product means any methods,
-procedures, authorization keys, or other information required to install
-and execute modified versions of a covered work in that User Product from
-a modified version of its Corresponding Source.  The information must
-suffice to ensure that the continued functioning of the modified object
-code is in no case prevented or interfered with solely because
-modification has been made.
-
-  If you convey an object code work under this section in, or with, or
-specifically for use in, a User Product, and the conveying occurs as
-part of a transaction in which the right of possession and use of the
-User Product is transferred to the recipient in perpetuity or for a
-fixed term (regardless of how the transaction is characterized), the
-Corresponding Source conveyed under this section must be accompanied
-by the Installation Information.  But this requirement does not apply
-if neither you nor any third party retains the ability to install
-modified object code on the User Product (for example, the work has
-been installed in ROM).
-
-  The requirement to provide Installation Information does not include a
-requirement to continue to provide support service, warranty, or updates
-for a work that has been modified or installed by the recipient, or for
-the User Product in which it has been modified or installed.  Access to a
-network may be denied when the modification itself materially and
-adversely affects the operation of the network or violates the rules and
-protocols for communication across the network.
-
-  Corresponding Source conveyed, and Installation Information provided,
-in accord with this section must be in a format that is publicly
-documented (and with an implementation available to the public in
-source code form), and must require no special password or key for
-unpacking, reading or copying.
-
-  7. Additional Terms.
-
-  "Additional permissions" are terms that supplement the terms of this
-License by making exceptions from one or more of its conditions.
-Additional permissions that are applicable to the entire Program shall
-be treated as though they were included in this License, to the extent
-that they are valid under applicable law.  If additional permissions
-apply only to part of the Program, that part may be used separately
-under those permissions, but the entire Program remains governed by
-this License without regard to the additional permissions.
-
-  When you convey a copy of a covered work, you may at your option
-remove any additional permissions from that copy, or from any part of
-it.  (Additional permissions may be written to require their own
-removal in certain cases when you modify the work.)  You may place
-additional permissions on material, added by you to a covered work,
-for which you have or can give appropriate copyright permission.
-
-  Notwithstanding any other provision of this License, for material you
-add to a covered work, you may (if authorized by the copyright holders of
-that material) supplement the terms of this License with terms:
-
-    a) Disclaiming warranty or limiting liability differently from the
-    terms of sections 15 and 16 of this License; or
-
-    b) Requiring preservation of specified reasonable legal notices or
-    author attributions in that material or in the Appropriate Legal
-    Notices displayed by works containing it; or
-
-    c) Prohibiting misrepresentation of the origin of that material, or
-    requiring that modified versions of such material be marked in
-    reasonable ways as different from the original version; or
-
-    d) Limiting the use for publicity purposes of names of licensors or
-    authors of the material; or
-
-    e) Declining to grant rights under trademark law for use of some
-    trade names, trademarks, or service marks; or
-
-    f) Requiring indemnification of licensors and authors of that
-    material by anyone who conveys the material (or modified versions of
-    it) with contractual assumptions of liability to the recipient, for
-    any liability that these contractual assumptions directly impose on
-    those licensors and authors.
-
-  All other non-permissive additional terms are considered "further
-restrictions" within the meaning of section 10.  If the Program as you
-received it, or any part of it, contains a notice stating that it is
-governed by this License along with a term that is a further
-restriction, you may remove that term.  If a license document contains
-a further restriction but permits relicensing or conveying under this
-License, you may add to a covered work material governed by the terms
-of that license document, provided that the further restriction does
-not survive such relicensing or conveying.
-
-  If you add terms to a covered work in accord with this section, you
-must place, in the relevant source files, a statement of the
-additional terms that apply to those files, or a notice indicating
-where to find the applicable terms.
-
-  Additional terms, permissive or non-permissive, may be stated in the
-form of a separately written license, or stated as exceptions;
-the above requirements apply either way.
-
-  8. Termination.
-
-  You may not propagate or modify a covered work except as expressly
-provided under this License.  Any attempt otherwise to propagate or
-modify it is void, and will automatically terminate your rights under
-this License (including any patent licenses granted under the third
-paragraph of section 11).
-
-  However, if you cease all violation of this License, then your
-license from a particular copyright holder is reinstated (a)
-provisionally, unless and until the copyright holder explicitly and
-finally terminates your license, and (b) permanently, if the copyright
-holder fails to notify you of the violation by some reasonable means
-prior to 60 days after the cessation.
-
-  Moreover, your license from a particular copyright holder is
-reinstated permanently if the copyright holder notifies you of the
-violation by some reasonable means, this is the first time you have
-received notice of violation of this License (for any work) from that
-copyright holder, and you cure the violation prior to 30 days after
-your receipt of the notice.
-
-  Termination of your rights under this section does not terminate the
-licenses of parties who have received copies or rights from you under
-this License.  If your rights have been terminated and not permanently
-reinstated, you do not qualify to receive new licenses for the same
-material under section 10.
-
-  9. Acceptance Not Required for Having Copies.
-
-  You are not required to accept this License in order to receive or
-run a copy of the Program.  Ancillary propagation of a covered work
-occurring solely as a consequence of using peer-to-peer transmission
-to receive a copy likewise does not require acceptance.  However,
-nothing other than this License grants you permission to propagate or
-modify any covered work.  These actions infringe copyright if you do
-not accept this License.  Therefore, by modifying or propagating a
-covered work, you indicate your acceptance of this License to do so.
-
-  10. Automatic Licensing of Downstream Recipients.
-
-  Each time you convey a covered work, the recipient automatically
-receives a license from the original licensors, to run, modify and
-propagate that work, subject to this License.  You are not responsible
-for enforcing compliance by third parties with this License.
-
-  An "entity transaction" is a transaction transferring control of an
-organization, or substantially all assets of one, or subdividing an
-organization, or merging organizations.  If propagation of a covered
-work results from an entity transaction, each party to that
-transaction who receives a copy of the work also receives whatever
-licenses to the work the party's predecessor in interest had or could
-give under the previous paragraph, plus a right to possession of the
-Corresponding Source of the work from the predecessor in interest, if
-the predecessor has it or can get it with reasonable efforts.
-
-  You may not impose any further restrictions on the exercise of the
-rights granted or affirmed under this License.  For example, you may
-not impose a license fee, royalty, or other charge for exercise of
-rights granted under this License, and you may not initiate litigation
-(including a cross-claim or counterclaim in a lawsuit) alleging that
-any patent claim is infringed by making, using, selling, offering for
-sale, or importing the Program or any portion of it.
-
-  11. Patents.
-
-  A "contributor" is a copyright holder who authorizes use under this
-License of the Program or a work on which the Program is based.  The
-work thus licensed is called the contributor's "contributor version".
-
-  A contributor's "essential patent claims" are all patent claims
-owned or controlled by the contributor, whether already acquired or
-hereafter acquired, that would be infringed by some manner, permitted
-by this License, of making, using, or selling its contributor version,
-but do not include claims that would be infringed only as a
-consequence of further modification of the contributor version.  For
-purposes of this definition, "control" includes the right to grant
-patent sublicenses in a manner consistent with the requirements of
-this License.
-
-  Each contributor grants you a non-exclusive, worldwide, royalty-free
-patent license under the contributor's essential patent claims, to
-make, use, sell, offer for sale, import and otherwise run, modify and
-propagate the contents of its contributor version.
-
-  In the following three paragraphs, a "patent license" is any express
-agreement or commitment, however denominated, not to enforce a patent
-(such as an express permission to practice a patent or covenant not to
-sue for patent infringement).  To "grant" such a patent license to a
-party means to make such an agreement or commitment not to enforce a
-patent against the party.
-
-  If you convey a covered work, knowingly relying on a patent license,
-and the Corresponding Source of the work is not available for anyone
-to copy, free of charge and under the terms of this License, through a
-publicly available network server or other readily accessible means,
-then you must either (1) cause the Corresponding Source to be so
-available, or (2) arrange to deprive yourself of the benefit of the
-patent license for this particular work, or (3) arrange, in a manner
-consistent with the requirements of this License, to extend the patent
-license to downstream recipients.  "Knowingly relying" means you have
-actual knowledge that, but for the patent license, your conveying the
-covered work in a country, or your recipient's use of the covered work
-in a country, would infringe one or more identifiable patents in that
-country that you have reason to believe are valid.
-
-  If, pursuant to or in connection with a single transaction or
-arrangement, you convey, or propagate by procuring conveyance of, a
-covered work, and grant a patent license to some of the parties
-receiving the covered work authorizing them to use, propagate, modify
-or convey a specific copy of the covered work, then the patent license
-you grant is automatically extended to all recipients of the covered
-work and works based on it.
-
-  A patent license is "discriminatory" if it does not include within
-the scope of its coverage, prohibits the exercise of, or is
-conditioned on the non-exercise of one or more of the rights that are
-specifically granted under this License.  You may not convey a covered
-work if you are a party to an arrangement with a third party that is
-in the business of distributing software, under which you make payment
-to the third party based on the extent of your activity of conveying
-the work, and under which the third party grants, to any of the
-parties who would receive the covered work from you, a discriminatory
-patent license (a) in connection with copies of the covered work
-conveyed by you (or copies made from those copies), or (b) primarily
-for and in connection with specific products or compilations that
-contain the covered work, unless you entered into that arrangement,
-or that patent license was granted, prior to 28 March 2007.
-
-  Nothing in this License shall be construed as excluding or limiting
-any implied license or other defenses to infringement that may
-otherwise be available to you under applicable patent law.
-
-  12. No Surrender of Others' Freedom.
-
-  If conditions are imposed on you (whether by court order, agreement or
-otherwise) that contradict the conditions of this License, they do not
-excuse you from the conditions of this License.  If you cannot convey a
-covered work so as to satisfy simultaneously your obligations under this
-License and any other pertinent obligations, then as a consequence you may
-not convey it at all.  For example, if you agree to terms that obligate you
-to collect a royalty for further conveying from those to whom you convey
-the Program, the only way you could satisfy both those terms and this
-License would be to refrain entirely from conveying the Program.
-
-  13. Use with the GNU Affero General Public License.
-
-  Notwithstanding any other provision of this License, you have
-permission to link or combine any covered work with a work licensed
-under version 3 of the GNU Affero General Public License into a single
-combined work, and to convey the resulting work.  The terms of this
-License will continue to apply to the part which is the covered work,
-but the special requirements of the GNU Affero General Public License,
-section 13, concerning interaction through a network will apply to the
-combination as such.
-
-  14. Revised Versions of this License.
-
-  The Free Software Foundation may publish revised and/or new versions of
-the GNU General Public License from time to time.  Such new versions will
-be similar in spirit to the present version, but may differ in detail to
-address new problems or concerns.
-
-  Each version is given a distinguishing version number.  If the
-Program specifies that a certain numbered version of the GNU General
-Public License "or any later version" applies to it, you have the
-option of following the terms and conditions either of that numbered
-version or of any later version published by the Free Software
-Foundation.  If the Program does not specify a version number of the
-GNU General Public License, you may choose any version ever published
-by the Free Software Foundation.
-
-  If the Program specifies that a proxy can decide which future
-versions of the GNU General Public License can be used, that proxy's
-public statement of acceptance of a version permanently authorizes you
-to choose that version for the Program.
-
-  Later license versions may give you additional or different
-permissions.  However, no additional obligations are imposed on any
-author or copyright holder as a result of your choosing to follow a
-later version.
-
-  15. Disclaimer of Warranty.
-
-  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
-APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
-HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
-OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
-THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
-IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
-ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
-
-  16. Limitation of Liability.
-
-  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
-WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
-THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
-GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
-USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
-DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
-PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
-EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
-SUCH DAMAGES.
-
-  17. Interpretation of Sections 15 and 16.
-
-  If the disclaimer of warranty and limitation of liability provided
-above cannot be given local legal effect according to their terms,
-reviewing courts shall apply local law that most closely approximates
-an absolute waiver of all civil liability in connection with the
-Program, unless a warranty or assumption of liability accompanies a
-copy of the Program in return for a fee.
-
-                     END OF TERMS AND CONDITIONS
-
-            How to Apply These Terms to Your New Programs
-
-  If you develop a new program, and you want it to be of the greatest
-possible use to the public, the best way to achieve this is to make it
-free software which everyone can redistribute and change under these terms.
-
-  To do so, attach the following notices to the program.  It is safest
-to attach them to the start of each source file to most effectively
-state the exclusion of warranty; and each file should have at least
-the "copyright" line and a pointer to where the full notice is found.
-
-    <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) <year>  <name of author>
-
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-Also add information on how to contact you by electronic and paper mail.
-
-  If the program does terminal interaction, make it output a short
-notice like this when it starts in an interactive mode:
-
-    <program>  Copyright (C) <year>  <name of author>
-    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
-    This is free software, and you are welcome to redistribute it
-    under certain conditions; type `show c' for details.
-
-The hypothetical commands `show w' and `show c' should show the appropriate
-parts of the General Public License.  Of course, your program's commands
-might be different; for a GUI interface, you would use an "about box".
-
-  You should also get your employer (if you work as a programmer) or school,
-if any, to sign a "copyright disclaimer" for the program, if necessary.
-For more information on this, and how to apply and follow the GNU GPL, see
-<https://www.gnu.org/licenses/>.
-
-  The GNU General Public License does not permit incorporating your program
-into proprietary programs.  If your program is a subroutine library, you
-may consider it more useful to permit linking proprietary applications with
-the library.  If this is what you want to do, use the GNU Lesser General
-Public License instead of this License.  But first, please read
-<https://www.gnu.org/licenses/why-not-lgpl.html>.
+                  SERRA PROPRIETARY SOURCE LICENSE
+                            Version 1.0
+
+        Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+            SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+
+
+NOTICE
+
+The materials in this repository are proprietary and confidential. They
+are made available only to Authorized Persons, for the Permitted Purpose
+(both defined below). Unless you are an Authorized Person acting for the
+Permitted Purpose, or you hold a separate written agreement signed by the
+Licensor, you have no right to copy, modify, build, run, deploy,
+distribute, fabricate hardware from, or otherwise use any part of them,
+and you may not use them to train or evaluate any artificial-intelligence
+or machine-learning system. Being able to see the Repository on a hosting
+service gives you no further right (Section 2.4).
+
+By accessing, viewing, cloning, downloading or otherwise using any of the
+Materials, you agree to this License. If you do not agree, you have no
+rights in the Materials and must not access or use them.
+
+Third-party components in this repository are governed by their own
+licenses (Section 11). Earlier versions that were published under the GNU
+General Public License, version 3, stay under that license for anyone who
+has or obtains a copy of them (Section 12).
+
+This License has not yet been reviewed by an attorney. Nothing in it is
+legal advice to anyone.
+
+
+1. DEFINITIONS
+
+In this License, the following capitalized terms have these meanings.
+
+1.1 "Licensor" means The Serra Authors, the group of individuals listed in
+    the AUTHORS.md file of the Repository acting collectively, together
+    with any Successor Entity. Until a Successor Entity exists, the
+    Licensor signs, approves, consents, exercises its rights, and gives
+    and receives notices as described in Section 26.
+
+1.2 "Successor Entity" means any corporation, limited liability company,
+    partnership or other legal entity formed by, or on behalf of, some or
+    all of The Serra Authors to own, develop or commercialize Serra, and
+    any successor or assignee of that entity.
+
+1.3 "Serra" means the sound-detecting sensor-node system developed by the
+    Licensor, including the sensor nodes, the base station, the
+    application software and every related design, model and document.
+
+1.4 "Repository" means the Serra source repository in which this License
+    appears, including every branch, tag, commit, release, archive,
+    download, fork, mirror and copy of any of them, and every file
+    contained in any of them.
+
+1.5 "Materials" means everything in the Repository, and everything the
+    Licensor otherwise provides under this License, other than
+    Third-Party Components and Vendor Documents, and subject to Section 12
+    as to Prior GPL Releases. The Materials include the
+    Software, the Firmware, the Hardware Designs, the Model Assets, the
+    Documentation and the Brand Assets, in source, object, compiled,
+    generated, printed or any other form, and every portion and copy of
+    them.
+
+1.6 "Software" means the source code, object code, scripts, build files,
+    configuration files, database schemas, tests and test data in the
+    Materials, including the base-station software and the application.
+
+1.7 "Firmware" means the Software intended to run on a Serra sensor node
+    or other embedded device, and every binary image built from it.
+
+1.8 "Hardware Designs" means the electronic, electrical, mechanical and
+    industrial designs in the Materials, including everything in the
+    hardware/ directory: schematics, board layouts, footprints, symbols,
+    libraries, bills of materials, fabrication and assembly outputs (such
+    as Gerber, drill, pick-and-place and ODB++ files), 3D models, STEP
+    files, enclosure designs, CAD projects and archives, drawings and
+    pin assignments.
+
+1.9 "Model Assets" means every machine-learning model created by or for
+    the Licensor, in any form, including network architectures, trained
+    weights and parameters, quantized and compiled models, model files
+    (such as .keras and .tflite files), generated model data (including
+    firmware/classifier/model_data.* and any successor files), class
+    thresholds, feature-extraction settings, calibration tables,
+    evaluation results, training and export code, and manifests that
+    describe training data. Model Assets do not include Third-Party
+    Datasets.
+
+1.10 "Documentation" means the documents, reports, diagrams, research
+     briefs, explanations, comments and other written or visual material
+     in the Materials that were created by or for the Licensor, including
+     the docs/ and docs/reports/ directories and every README file.
+
+1.11 "Brand Assets" means the Marks, the logos, wordmarks, lockups, icons,
+     brand kit and other brand material in the serra_brand/ directory, and
+     every other depiction of the Marks.
+
+1.12 "Marks" means the names and marks "Serra", "SerraNode", "SerraNet"
+     and their variants in any capitalization or spelling (including
+     "Serranode" and "Serranet"), every Serra logo, and any other name,
+     mark, logo or trade dress the Licensor uses for Serra, whether or not
+     registered.
+
+1.13 "Third-Party Component" means any software, firmware, library, font,
+     dataset, model, document or other material in or used with the
+     Repository that is owned by someone other than the Licensor and
+     provided under that owner's own license, including the components
+     listed in THIRD_PARTY_NOTICES.md and any file whose own header or
+     accompanying license file identifies a different owner or license.
+
+1.14 "Third-Party Dataset" means any Third-Party Component that is a
+     collection of audio or other data, such as a dataset used to train or
+     evaluate a Model Asset.
+
+1.15 "Vendor Documents" means datasheets, reference manuals, application
+     notes, schematics, errata, user manuals and similar documents
+     published by a component manufacturer or other third party and
+     included in the Repository for reference, including the files in
+     docs/refs/ and in any refs/ subdirectory of docs/archive/.
+
+1.16 "Authorized Person" means an individual who is, at the relevant time,
+     either (a) a member of The Serra Authors listed in AUTHORS.md, or
+     (b) a person to whom the Licensor has granted access to the Materials
+     under a written agreement signed by the Licensor that refers to this
+     License (an "Access Agreement"), but only within the scope and for
+     the term of that Access Agreement.
+
+1.17 "Permitted Purpose" means developing, maintaining, testing and
+     evaluating Serra for and on behalf of the Licensor, and for no other
+     person's benefit.
+
+1.18 "You" and "Your" mean the individual or legal entity that accesses,
+     views or otherwise uses any of the Materials, and, if that individual
+     acts for an organization, that organization as well.
+
+1.19 "Derivative Work" means any work that is based on, derived from,
+     translated from, adapted from, compiled from or incorporates any part
+     of the Materials, or that would infringe the Licensor's copyright in
+     the Materials if made without permission, including modified versions,
+     ports, extensions, hardware built from or with reference to the
+     Hardware Designs, and models trained, fine-tuned or distilled from or
+     with the Model Assets.
+
+1.20 "AI Use" means using any part of the Materials, directly or
+     indirectly and in any form, (a) as training, fine-tuning, validation,
+     test, benchmark or evaluation data for any artificial-intelligence or
+     machine-learning model or system; (b) to create, improve or measure
+     any such model or system; or (c) as part of any dataset, corpus or
+     index assembled for any of those purposes. AI Use does not include
+     (i) the Licensor's own development, training and evaluation of the
+     Model Assets for the Permitted Purpose, or (ii) using an AI Tool as
+     Section 3.5 permits, where the Materials serve only as input from
+     which the AI Tool produces output for the Permitted Purpose.
+
+1.21 "Contribution" means any work of authorship, design, model, data,
+     document or other material, and any modification of the Materials,
+     that is submitted to the Licensor or to the Repository by any person,
+     by any means, including commits, pull requests, patches, issues,
+     comments, files and messages.
+
+1.22 "Feedback" means any suggestion, idea, comment, bug report, review or
+     other information about the Materials or Serra that You provide to
+     the Licensor and that is not a Contribution.
+
+1.23 "Confidential Information" has the meaning given in Section 5.1.
+
+1.24 "Effective Date" means the date on which this License was first
+     committed to the Repository.
+
+1.25 "Prior GPL Release" has the meaning given in Section 12.1.
+
+1.26 "Applicable Law" means every law, regulation, rule and order that
+     applies to You, to the Licensor or to the Materials.
+
+1.27 Interpretation. Headings are for convenience only. "Including" and
+     "include" mean "including without limitation". "Written" and "in
+     writing" do not include a commit, a comment in an issue or pull
+     request, or a chat message unless it is part of a document signed by
+     the Licensor. The singular includes the plural and the reverse.
+
+
+2. OWNERSHIP AND RESERVATION OF RIGHTS
+
+2.1 The Materials are owned by the Licensor and are protected by
+    copyright, trade-secret, trademark, patent and other intellectual-
+    property laws and international treaties. The Materials are licensed,
+    not sold.
+
+2.2 Every right in the Materials that this License does not expressly
+    grant is reserved by the Licensor. No right is granted by implication,
+    estoppel, course of dealing or otherwise.
+
+2.3 As between You and the Licensor, all intellectual-property rights in
+    every Derivative Work, whether or not it was made in accordance with
+    this License, are owned by the Licensor, except that Third-Party
+    Components remain owned by their owners and Section 12 governs the
+    rights that GPL-3.0 gives in works based only on a Prior GPL Release. To
+    the extent You acquire any right in such a Derivative Work, You hereby
+    assign that right to the Licensor.
+
+2.4 That the Repository is, or was at any time, publicly viewable on a
+    hosting service does not grant any license, dedicate any part of the
+    Materials to the public or waive any right of the Licensor. If the
+    terms of service of a hosting service on which the Repository is
+    displayed require that its users be allowed to view the Repository, or
+    to copy it within that service using the service's own features, that
+    allowance is the only permission granted to those users, it exists
+    only inside that service and only to the extent its terms require, and
+    it does not include any other right described in this License.
+
+
+3. LIMITED PERMISSION
+
+3.1 Viewing and evaluation. Subject to Your continuing compliance with this
+    License, the Licensor grants each Authorized Person a personal,
+    non-exclusive, non-transferable, non-sublicensable, revocable,
+    royalty-free permission to access, view, read and evaluate the
+    Materials, solely for the Permitted Purpose.
+
+3.2 Development for the Licensor. Subject to Your continuing compliance
+    with this License, a member of The Serra Authors, and any other
+    Authorized Person whose Access Agreement expressly allows it, may
+    copy, modify, build, compile, flash, run and test the Materials,
+    solely for the Permitted Purpose, solely on devices and accounts that
+    the Authorized Person controls or that the Licensor has approved, and
+    only to the extent necessary for that purpose. Every resulting copy,
+    modification and Derivative Work is owned by the Licensor (Section
+    2.3) and is treated as a Contribution under Section 13, whether or not
+    it is submitted to the Licensor or the Repository.
+
+3.3 No other permission. This License grants no right to anyone who is not
+    an Authorized Person, and no right to an Authorized Person outside the
+    Permitted Purpose. Any right to use the Materials for any other
+    purpose, including any commercial, production, field, safety, research
+    or personal purpose, requires a separate written agreement signed by
+    the Licensor.
+
+3.4 Revocation. The Licensor may revoke or narrow the permissions in this
+    Section 3 for any Authorized Person at any time by notice under
+    Section 26.
+
+3.5 AI-assisted development. An Authorized Person acting under Section
+    3.2 may use software tools that generate, complete, explain, review or
+    modify code, text, designs or other material by means of artificial
+    intelligence or machine learning ("AI Tools"), solely for the
+    Permitted Purpose. Providing Materials to an AI Tool for that use is
+    not a breach of Section 3.2's limit on devices and accounts, Section
+    4(a), Section 4(d) or Section 5. This permission is subject to the
+    following conditions:
+
+    (a) Human review. All code, designs, documentation and other material
+        produced in whole or in part by an AI Tool ("AI-Generated
+        Material") must be reviewed and approved by a human who is a
+        member of The Serra Authors before it is merged into the
+        Repository's default branch or any release branch, or included in
+        any release, build, model or hardware output made by or for the
+        Licensor. Approval is given through the Repository's normal review
+        process, such as an approved pull request.
+
+    (b) Responsibility. The person who submits AI-Generated Material and
+        the person who approves it are each responsible for it as if they
+        had written it themselves. AI-Generated Material is a Contribution
+        of the person who submits it, and Section 13.5 applies to it. In
+        particular, they must check that it does not reproduce any
+        Third-Party Component or other material that the Licensor has no
+        right to use, except as Section 11 permits and as recorded in
+        THIRD_PARTY_NOTICES.md.
+
+    (c) Limits. This Section 3.5 does not permit any AI Use, any use for
+        the benefit of anyone other than the Licensor, or any other act
+        that this License prohibits. You remain responsible for every AI
+        Tool You use under it.
+
+
+4. RESTRICTIONS
+
+Except as expressly permitted by Section 3 or by a written agreement
+signed by the Licensor, You must not, and must not allow, help or
+encourage anyone else to:
+
+  (a) copy or reproduce any of the Materials, in whole or in part, by any
+      means, other than the transient copies a web browser or hosting
+      service makes to display them to You;
+
+  (b) modify, translate, adapt, port, refactor or create any Derivative
+      Work of any of the Materials;
+
+  (c) build, compile, install, flash, execute, run, operate, host, deploy
+      or otherwise use the Software, the Firmware or the Model Assets on
+      any device, computer, server or service, for any purpose;
+
+  (d) distribute, publish, disclose, sell, resell, rent, lease, lend,
+      license, sublicense, transfer or otherwise make any of the Materials,
+      or any Derivative Work, available to any other person, including by
+      posting it publicly, forking it to a public location, or offering it
+      as a hosted or managed service;
+
+  (e) manufacture, fabricate, assemble, prototype, have made, import or
+      sell any printed circuit board, device, enclosure, component or
+      other physical item from, based on or with reference to the Hardware
+      Designs, or send any Hardware Design or output derived from it to a
+      fabricator, assembler or other manufacturer;
+
+  (f) engage in any AI Use of the Materials, or knowingly allow any
+      crawler, scraper or other automated tool or service to do so (using
+      an AI Tool as Section 3.5 permits is not AI Use);
+
+  (g) reverse engineer, decompile, disassemble or attempt to derive the
+      source code, structure, weights, training data or algorithms of any
+      binary, compiled model or other non-source form of the Materials,
+      except to the limited extent that Applicable Law expressly permits it
+      despite this restriction;
+
+  (h) extract, reconstruct or attempt to infer the weights, parameters or
+      training data of any Model Asset, including by model inversion,
+      membership inference or distillation;
+
+  (i) use any of the Materials to design, build, train or improve any
+      product, service, model or design that competes with Serra, or to
+      assist anyone else in doing so;
+
+  (j) remove, alter or obscure any copyright, license, trademark,
+      confidentiality or other notice in the Materials, including the
+      SPDX-License-Identifier and copyright lines in file headers;
+
+  (k) circumvent, disable or interfere with any access control, repository
+      permission or technical protection that restricts access to the
+      Materials;
+
+  (l) publish or disclose the results of any benchmark, test, evaluation or
+      security analysis of the Materials;
+
+  (m) use any of the Materials in violation of Applicable Law, including
+      laws on radio-frequency emissions, export control and privacy; or
+
+  (n) use the Materials for the benefit of any person other than the
+      Licensor.
+
+
+5. CONFIDENTIALITY
+
+5.1 Confidential Information. The Materials, every Derivative Work, and all
+    non-public information about Serra or the Licensor that You obtain
+    from the Materials or from the Licensor, are the Licensor's
+    "Confidential Information", whether or not marked as confidential.
+
+5.2 Obligations. You must (a) keep Confidential Information strictly
+    confidential, using at least the care You use for Your own
+    confidential information of a similar kind and never less than
+    reasonable care; (b) use Confidential Information only for the
+    Permitted Purpose; (c) not disclose Confidential Information to anyone
+    other than other Authorized Persons who need it for the Permitted
+    Purpose and are bound by obligations at least as protective as these;
+    and (d) promptly notify the Licensor of any actual or suspected
+    unauthorized access to, use of or disclosure of Confidential
+    Information.
+
+5.3 Exceptions. Section 5.2 does not apply to information that You can show
+    by written records (a) is or becomes generally available to the public
+    through no act or omission of You or of anyone who received it from
+    You, and other than through a breach of this License or of any other
+    duty of confidentiality owed to the Licensor; (b) was lawfully known to
+    You before You received it from the Licensor or the Materials, without
+    any duty of confidentiality; (c) is lawfully received by You from a
+    third party that is not under any duty of confidentiality to the
+    Licensor; or (d) is independently developed by You without any use of
+    or reference to Confidential Information. The Repository's being
+    publicly viewable for a period, before access to it is restricted,
+    does not by itself make any information generally available to the
+    public within the meaning of clause (a), to the maximum extent
+    permitted by Applicable Law. Information to the extent it is contained
+    in a Prior GPL Release is not Confidential Information; Section 12
+    governs it.
+
+5.4 Compelled disclosure. You may disclose Confidential Information to the
+    extent required by law, regulation or a valid order of a court or
+    government authority, if You first give the Licensor prompt written
+    notice (where legally permitted) and reasonable help to seek a
+    protective order or other remedy, and You disclose only what is
+    legally required.
+
+5.5 Protected activity. Nothing in this License prohibits or restricts You
+    from reporting a possible violation of law to a government agency, or
+    from making any other disclosure that is protected by law. Under the
+    U.S. Defend Trade Secrets Act (18 U.S.C. Section 1833(b)), an
+    individual is not held criminally or civilly liable under any federal
+    or state trade-secret law for disclosing a trade secret (a) in
+    confidence to a federal, state or local government official, directly
+    or indirectly, or to an attorney, solely for the purpose of reporting
+    or investigating a suspected violation of law; or (b) in a complaint
+    or other document filed under seal in a lawsuit or other proceeding.
+
+5.6 Return and destruction. When Your permissions under this License end,
+    or when the Licensor asks, You must promptly stop using, and return or
+    securely destroy, all Confidential Information in Your possession or
+    control, and confirm in writing that You have done so if the Licensor
+    asks. Copies kept in routine backups that cannot reasonably be erased
+    remain subject to this Section 5 until they are destroyed.
+
+5.7 Duration. The obligations in this Section 5 survive any termination of
+    this License or of Your permissions. They last for five (5) years after
+    the last time You receive Confidential Information, except that for
+    any Confidential Information that is a trade secret under Applicable
+    Law (including source code, Hardware Designs and Model Assets) they
+    last for as long as that information remains a trade secret.
+
+
+6. HARDWARE DESIGNS
+
+6.1 The Hardware Designs are Materials. This License is not an open-
+    hardware license, and nothing in the Repository grants any right to
+    make, have made, use, sell, offer for sale, import or otherwise
+    exploit any physical item embodying any Hardware Design.
+
+6.2 Any hardware that the Licensor authorizes in writing to be built from
+    the Hardware Designs, and every unit of it, remains subject to the
+    terms of that authorization and to this License. Unless that
+    authorization says otherwise, such hardware may be used only for the
+    Permitted Purpose and must be returned to the Licensor, or destroyed,
+    on request.
+
+6.3 Datasheets, reference designs, footprints, symbols, 3D models and other
+    material provided by component manufacturers or library vendors and
+    used in or with the Hardware Designs are Third-Party Components or
+    Vendor Documents, and their own terms apply to them.
+
+
+7. MODEL ASSETS AND DATA
+
+7.1 The Model Assets are Materials, whether they are stored in the
+    Repository, generated by running code in the Repository, or embedded
+    in Firmware. Running the training or export code does not give You any
+    right in the resulting Model Assets, which are owned by the Licensor.
+
+7.2 Third-Party Datasets are not Materials. The Licensor grants no right in
+    any Third-Party Dataset. You must obtain any Third-Party Dataset
+    yourself, from its publisher, and comply with its license, including
+    its attribution requirements. THIRD_PARTY_NOTICES.md lists the
+    Third-Party Datasets used to train or evaluate Model Assets and their
+    attributions.
+
+7.3 Recordings, manifests and other data that the Licensor creates or
+    collects, including audio recorded by or for the Licensor, are Model
+    Assets. Where such data contains a person's voice or other personal
+    information, You must also comply with Applicable Law and with any
+    consent or restriction under which it was collected.
+
+
+8. DOCUMENTATION
+
+8.1 The Documentation is Materials. Quoting a short excerpt of the
+    Documentation within the Permitted Purpose, with attribution to The
+    Serra Authors, is permitted.
+
+8.2 Vendor Documents are not Materials. The Licensor claims no ownership of
+    them and grants no right in them; each is governed by the terms of its
+    publisher, which may forbid redistribution or modification. They are
+    included for the convenience of Authorized Persons only.
+
+
+9. TRADEMARKS
+
+9.1 This License grants no right to use any Mark or Brand Asset, except
+    that an Authorized Person may use the Marks to refer to Serra within
+    the Permitted Purpose, in the form the Licensor uses them.
+
+9.2 You must not (a) use any Mark or Brand Asset, or anything confusingly
+    similar, in connection with any product, service, domain name, social
+    media account, company name or publication; (b) register or try to
+    register any Mark or anything confusingly similar, anywhere; or
+    (c) state or imply that the Licensor sponsors, endorses or is
+    affiliated with You or with anything You make.
+
+9.3 All goodwill arising from any use of the Marks benefits the Licensor
+    alone.
+
+
+10. SAFETY AND REGULATORY COMPLIANCE
+
+10.1 Not for safety-critical reliance. SERRA IS UNDER DEVELOPMENT. THE
+     MATERIALS, AND ANY DEVICE BUILT WITH THEM, HAVE NOT BEEN CERTIFIED,
+     APPROVED OR TESTED AS EMERGENCY-ALERTING, LIFE-SAFETY, MEDICAL OR
+     SEARCH-AND-RESCUE EQUIPMENT. THEY MUST NOT BE RELIED ON TO DETECT,
+     REPORT OR RESPOND TO ANY EMERGENCY, DISTRESS CALL OR THREAT TO LIFE
+     OR PROPERTY.
+
+10.2 Radio. Operating any radio transmitter built with the Materials may
+     require compliance with radio-frequency, spectrum and equipment-
+     authorization rules (for example, those of the U.S. Federal
+     Communications Commission). You are solely responsible for that
+     compliance.
+
+
+11. THIRD-PARTY COMPONENTS
+
+11.1 Third-Party Components are not licensed under this License. Each is
+     governed by its own license, as identified in THIRD_PARTY_NOTICES.md,
+     in the component's own license file or in its file headers. If this
+     License conflicts with the license of a Third-Party Component, that
+     license prevails as to that component.
+
+11.2 Nothing in this License limits any right that the license of a
+     Third-Party Component grants You in that component, or imposes any
+     restriction on that component that its license does not permit. The
+     restrictions in this License apply to the Materials, including the
+     Licensor's selection, arrangement, integration and modification of
+     Third-Party Components, to the extent those are Materials.
+
+11.3 The Licensor makes no representation or warranty about any
+     Third-Party Component. THIRD_PARTY_NOTICES.md is provided for
+     information and may be incomplete; the actual license of each
+     component governs.
+
+
+12. PRIOR GPL-3.0 RELEASES
+
+12.1 Before the Effective Date, versions of the Repository were published
+     under the GNU General Public License, version 3 ("GPL-3.0"), including
+     the tagged releases v0.1.0 through v0.5.2 and every commit whose
+     LICENSE file contained the GPL-3.0 text (each, a "Prior GPL Release").
+
+12.2 Notwithstanding any other provision of this License, each Prior GPL
+     Release remains licensed under GPL-3.0. Anyone who has or obtains a
+     copy of a Prior GPL Release, at any time and from any source
+     (including the Repository's history, a fork or another recipient),
+     has in that copy every right that GPL-3.0 grants, subject only to
+     GPL-3.0's own conditions. This License does not revoke, limit or add
+     any condition to those rights, and none of its restrictions
+     (including Sections 4 and 5) applies to them. GPL-3.0, and not this
+     License, governs those rights.
+
+12.3 GPL-3.0 does not extend to, and You have no rights under GPL-3.0 in,
+     any file, change, design, model or document that was first added to
+     the Repository on or after the Effective Date, even if it is combined
+     with, or derived from, a Prior GPL Release. Those are governed only by
+     this License. A version of the Materials published on or after the
+     Effective Date is governed by this License, except that any part of
+     it that is identical to material in a Prior GPL Release may also be
+     used under GPL-3.0 as part of that Prior GPL Release, as Section 12.2
+     provides.
+
+12.4 The Licensor has no obligation to publish, maintain or support any
+     Prior GPL Release or to make any later version available under
+     GPL-3.0 or any other open-source license.
+
+
+13. CONTRIBUTIONS
+
+13.1 Assignment. By submitting a Contribution, You assign to the Licensor
+     all right, title and interest worldwide in and to that Contribution,
+     including all copyrights, trade-secret rights and other intellectual-
+     property rights in it, effective when it is created. Until a
+     Successor Entity exists, the assignment is to the members of The
+     Serra Authors, jointly, to be held for the purposes of Serra. When a
+     Successor Entity is formed, that ownership passes to the Successor
+     Entity automatically, without further action, and You agree to sign
+     any document reasonably needed to record that transfer.
+
+13.2 License fallback. To the extent any right in a Contribution cannot be
+     assigned, or any assignment is not effective, You grant the Licensor
+     an exclusive (including as against You), perpetual, irrevocable,
+     worldwide, royalty-free, fully paid-up, transferable license, with the
+     right to sublicense through multiple tiers, to use, reproduce,
+     modify, create derivative works of, distribute, publicly perform,
+     publicly display, make, have made, sell, offer for sale, import and
+     otherwise exploit that Contribution in any manner and for any
+     purpose.
+
+13.3 Moral rights. To the maximum extent permitted by Applicable Law, You
+     waive, and agree not to assert against the Licensor or its licensees,
+     any moral right, right of attribution or integrity, or similar right
+     in any Contribution. Where such rights cannot be waived, You consent
+     to every act that would otherwise infringe them.
+
+13.4 Patents. You grant the Licensor and its licensees a perpetual,
+     irrevocable, worldwide, royalty-free license under every patent claim
+     You own or control now or later that is necessarily infringed by a
+     Contribution, alone or combined with the Materials, to make, have
+     made, use, sell, offer for sale, import and otherwise transfer the
+     Contribution and the Materials.
+
+13.5 Representations. You represent that You have the right to make each
+     Contribution and to grant the rights in this Section 13; that each
+     Contribution is Your original work, or that You have clearly
+     identified any Third-Party Component in it together with its license;
+     and that no employer, school or other person has a right in it that
+     conflicts with this Section 13.
+
+13.6 Contributor Agreement. Every contributor must also sign the
+     Contributor Copyright Assignment and License Agreement in
+     docs/legal/CONTRIBUTOR-AGREEMENT.md, or another written contributor
+     agreement with the Licensor. If such a signed agreement conflicts with
+     this Section 13, the signed agreement prevails.
+
+
+14. FEEDBACK
+
+You grant the Licensor a perpetual, irrevocable, worldwide, royalty-free,
+transferable, sublicensable license to use, disclose and exploit any
+Feedback, for any purpose, without obligation or attribution to You. The
+Licensor is not required to use any Feedback.
+
+
+15. NO PATENT LICENSE; NO IMPLIED LICENSES
+
+No license under any patent, patent application or invention of the
+Licensor is granted by this License, whether expressly, by implication,
+by estoppel or otherwise. Your permission to view or develop the Materials
+under Section 3 does not include any right to practice any invention they
+describe outside the Permitted Purpose.
+
+
+16. TERM AND TERMINATION
+
+16.1 Term. This License applies from the first time You access the
+     Materials and continues until terminated.
+
+16.2 Automatic termination. Your permissions under this License end
+     automatically, without notice, if You breach any term of it. They also
+     end when You stop being an Authorized Person, including when Your
+     Access Agreement expires or ends or when You leave The Serra Authors.
+
+16.3 Termination by the Licensor. The Licensor may terminate this License,
+     or Your permissions under it, at any time by notice under Section 26.
+
+16.4 Effect. When Your permissions end, You must immediately stop all use
+     of the Materials and comply with Section 5.6. Termination does not
+     affect any right You hold under Section 12, any right the license of a
+     Third-Party Component gives You, or any right or remedy of the
+     Licensor that arose before termination.
+
+
+17. DISCLAIMER OF WARRANTY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE MATERIALS ARE
+PROVIDED "AS IS" AND "AS AVAILABLE", WITH ALL FAULTS, AND WITHOUT
+WARRANTY OF ANY KIND. THE LICENSOR, AND EACH OF THE SERRA AUTHORS,
+EXPRESSLY DISCLAIM ALL WARRANTIES AND CONDITIONS, WHETHER EXPRESS,
+IMPLIED, STATUTORY OR OTHERWISE, INCLUDING ANY WARRANTY OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+NON-INFRINGEMENT, ACCURACY, QUIET ENJOYMENT AND SYSTEM INTEGRATION, AND
+ANY WARRANTY ARISING FROM COURSE OF DEALING OR USAGE OF TRADE. WITHOUT
+LIMITING THE FOREGOING, THE LICENSOR DOES NOT WARRANT THAT THE MATERIALS
+WILL DETECT ANY SOUND, CALL FOR HELP OR EMERGENCY; THAT ANY ALERT WILL BE
+SENT, RELAYED OR RECEIVED; THAT THE MATERIALS WILL BE ERROR-FREE, SECURE
+OR UNINTERRUPTED; OR THAT ANY DEVICE BUILT WITH THEM WILL BE SAFE OR
+COMPLY WITH ANY LAW OR STANDARD. YOU ASSUME THE ENTIRE RISK OF ACCESSING
+AND USING THE MATERIALS. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF
+IMPLIED WARRANTIES, SO SOME OF THESE EXCLUSIONS MAY NOT APPLY TO YOU.
+
+
+18. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL THE
+LICENSOR, ANY OF THE SERRA AUTHORS, OR ANY SUCCESSOR ENTITY BE LIABLE TO
+YOU OR TO ANY THIRD PARTY, UNDER ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, WARRANTY OR
+OTHERWISE, FOR (A) ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+EXEMPLARY OR PUNITIVE DAMAGES; (B) ANY LOSS OF PROFITS, REVENUE, DATA,
+GOODWILL OR BUSINESS OPPORTUNITY; (C) ANY COST OF PROCUREMENT OF
+SUBSTITUTE GOODS, SERVICES OR TECHNOLOGY; OR (D) ANY PERSONAL INJURY,
+DEATH OR PROPERTY DAMAGE ARISING FROM ANY FAILURE TO DETECT, REPORT OR
+RESPOND TO ANY SOUND, ALERT OR EMERGENCY, IN EACH CASE ARISING OUT OF OR
+RELATING TO THIS LICENSE OR THE MATERIALS, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES AND EVEN IF A REMEDY FAILS OF ITS ESSENTIAL
+PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE TOTAL
+AGGREGATE LIABILITY OF THE LICENSOR, THE SERRA AUTHORS AND ANY SUCCESSOR
+ENTITY ARISING OUT OF OR RELATING TO THIS LICENSE OR THE MATERIALS WILL
+NOT EXCEED FIFTY U.S. DOLLARS (US $50). NOTHING IN THIS SECTION LIMITS
+LIABILITY THAT CANNOT BE LIMITED UNDER APPLICABLE LAW, INCLUDING
+LIABILITY FOR FRAUD, FOR WILLFUL INJURY TO THE PERSON OR PROPERTY OF
+ANOTHER, OR FOR VIOLATION OF LAW WHERE APPLICABLE LAW DOES NOT ALLOW IT
+TO BE LIMITED.
+
+
+19. EXPORT CONTROL
+
+The Materials may be subject to the export-control and economic-sanctions
+laws of the United States and other countries, including the Export
+Administration Regulations and the regulations administered by the U.S.
+Department of the Treasury's Office of Foreign Assets Control. You must
+not export, re-export, transfer or release any of the Materials, directly
+or indirectly, (a) to any country, region, entity or person subject to
+U.S. embargo or sanctions, or on any U.S. government restricted-party
+list; (b) for any prohibited end use, including the design, development
+or production of weapons; or (c) otherwise in violation of those laws.
+You represent that You are not located in, or a national or resident of,
+any embargoed country or region, and are not on any such list.
+
+
+20. U.S. GOVERNMENT RIGHTS
+
+The Software, Firmware and Model Assets are "commercial computer software"
+and the Documentation is "commercial computer software documentation",
+and the Hardware Designs are "commercial technical data", as those terms
+are used in 48 C.F.R. 2.101, 48 C.F.R. 12.212 and 48 C.F.R. 227.7202 (and,
+as applicable, 48 C.F.R. 252.227-7015). In accordance with 48 C.F.R.
+12.212 and 48 C.F.R. 227.7202-1 through 227.7202-4, any U.S. Government
+end user acquires the Materials only with the rights set out in this
+License, which apply to the same extent as to any other user. Any
+provision of this License that is inconsistent with federal procurement
+law does not apply to a U.S. Government end user only to the extent of
+the inconsistency.
+
+
+21. GOVERNING LAW AND VENUE
+
+21.1 This License, and every dispute arising out of or relating to it or
+     to the Materials, is governed by the laws of the State of California,
+     United States of America, without regard to its conflict-of-laws
+     rules. The United Nations Convention on Contracts for the
+     International Sale of Goods does not apply. Any law based on the
+     Uniform Computer Information Transactions Act does not apply.
+
+21.2 Subject to Section 22, the state and federal courts located in
+     [PLACEHOLDER: County] County, California, have exclusive jurisdiction
+     over every such dispute, and You and the Licensor each consent to the
+     personal jurisdiction of, and venue in, those courts and waive any
+     objection to them, including on the ground of inconvenient forum.
+
+
+22. EQUITABLE RELIEF
+
+You acknowledge that any actual or threatened breach of Sections 3, 4, 5,
+6, 7 or 9 would cause the Licensor irreparable harm for which money
+damages would not be an adequate remedy. In addition to any other remedy,
+the Licensor is entitled to seek a temporary restraining order,
+preliminary and permanent injunctions, specific performance and other
+equitable relief, in any court of competent jurisdiction anywhere in the
+world, without having to prove actual damages and, to the maximum extent
+permitted by Applicable Law, without posting a bond or other security.
+
+
+23. ASSIGNMENT
+
+You may not assign, delegate or transfer this License, or any right or
+obligation under it, by operation of law or otherwise, without the prior
+written consent of the Licensor; any attempt to do so is void. The
+Licensor may assign or transfer this License, and any of its rights in the
+Materials, without Your consent, including to a Successor Entity. On and
+after any such assignment, references to the Licensor mean the assignee.
+This License binds and benefits the parties and their permitted
+successors and assigns.
+
+
+24. SEVERABILITY; NO WAIVER
+
+24.1 If a court of competent jurisdiction holds any provision of this
+     License invalid or unenforceable, that provision is to be enforced to
+     the maximum extent permissible, and reformed to the minimum extent
+     necessary to make it enforceable, and the remaining provisions remain
+     in full force and effect.
+
+24.2 No failure or delay by the Licensor in exercising any right under this
+     License waives that right, and no single or partial exercise of any
+     right precludes any further exercise of it. A waiver is effective only
+     if it is in writing and signed by the Licensor.
+
+
+25. ENTIRE AGREEMENT AND PRECEDENCE
+
+25.1 This License is the entire agreement between You and the Licensor
+     about the Materials and supersedes every prior or contemporaneous
+     understanding about them, except for any written agreement signed by
+     the Licensor (including any Access Agreement and any contributor
+     agreement).
+
+25.2 In case of conflict, the following order of precedence applies:
+     (a) as to a Third-Party Component, its own license, and as to the
+     rights described in Section 12, GPL-3.0 and Section 12; (b) a written
+     agreement signed by the Licensor, as to its subject matter; (c) the
+     signed Contributor Copyright Assignment and License Agreement, as to
+     Contributions; and (d) this License.
+
+25.3 The Licensor may publish a new version of this License. A new version
+     applies to Materials published after it is committed to the
+     Repository, and to any Materials the Licensor designates. Amendments
+     to this License that bind You otherwise must be in writing and signed
+     by the Licensor.
+
+
+26. NOTICES
+
+26.1 Notices to the Licensor must be sent in writing to
+     [PLACEHOLDER: legal contact email], or to any other address the
+     Licensor designates in the Repository or in writing. Until a Successor
+     Entity exists, a notice, consent, approval, waiver, Access Agreement
+     or other agreement or document of the Licensor (including anything
+     this License requires to be "signed by the Licensor" or "approved in
+     writing" by it) is effective only if it is given or signed in writing
+     by, or with the written approval of, a majority of the members of The
+     Serra Authors listed in AUTHORS.md.
+
+26.2 The Licensor may give notice to You at any email or postal address
+     You have provided, through the hosting service on which the Repository
+     is displayed, or by updating the Repository. A notice is effective
+     when sent.
+
+
+27. SURVIVAL
+
+Sections 1, 2, 4, 5, 6.2, 7, 9, 10, 11, 12, 13, 14, 15, 16.4 and 17
+through 27, and every other provision that by its nature should survive,
+survive any termination or expiry of this License or of Your permissions
+under it.
+
+
+END OF SERRA PROPRIETARY SOURCE LICENSE, VERSION 1.0

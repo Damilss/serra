@@ -2,6 +2,7 @@
   "name": "serra-app",
   "version": "0.1.0",
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "description": "Serra base station dashboard (Next.js), local Supabase, and repo-wide checks",
   "type": "module",
   "scripts": {

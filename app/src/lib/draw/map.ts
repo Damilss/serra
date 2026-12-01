@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Map renderer (canvas).
 //
 // Layers: a static terrain layer drawn once per resize into an offscreen canvas, then every frame:

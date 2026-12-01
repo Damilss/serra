@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 """Browser page for working with the mic: record takes, and test the classifier live.
 
     uv run dev_ui.py               # opens http://localhost:8765

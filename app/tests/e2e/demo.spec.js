@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Venue demo (/demo): three nodes on a taped triangle, calls located by loudness trilateration.
 
 import { test, expect } from './fixtures.js';

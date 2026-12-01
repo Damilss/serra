@@ -1,4 +1,7 @@
-"""Train the Serra classifier, quantize it to int8 and export it for the Pico.
+# SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+# Copyright (c) 2026 The Serra Authors. All rights reserved.
+
+"""Train the Serra classifier, quantize it to int8 and export it for the node firmware.
 
 Reads data/features/*.npz (built by dataset.py) and writes:
 
@@ -30,9 +33,12 @@ from features import CHANNELS, FRAMES
 MAX_FALSE_ALERT_RATE = 0.005
 MIN_THRESHOLD = 0.5
 
-# Author line in the header block of the generated firmware sources (model_data.h and .cc),
-# which follow the firmware's file-header convention.
-C_AUTHOR = "Tobias Halpern <62962933+TobiasH453@users.noreply.github.com>"
+# License lines at the top of the header block of the generated firmware sources (model_data.h
+# and .cc), which follow the firmware's file-header convention. The generated model data is
+# covered by the repository LICENSE (docs/legal/LICENSING.md).
+C_LICENSE = """ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *"""
 
 
 def load(split: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -237,7 +243,7 @@ def export_c(tflite: bytes, thresholds: list[float]) -> None:
     )
     th = ", ".join(str(min(255, int(np.ceil(t * 256)))) for t in thresholds)
     header = f"""/**
- * author: {C_AUTHOR}
+{C_LICENSE}
  * date: {date.today()}
  * file: model_data.h
  *
@@ -308,7 +314,7 @@ extern const unsigned int serra_model_data_len;
     ]
     source = (
         f"""/**
- * author: {C_AUTHOR}
+{C_LICENSE}
  * date: {date.today()}
  * file: model_data.cc
  *

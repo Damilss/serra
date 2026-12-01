@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Runs gitleaks over the whole repository with app/.gitleaks.toml.
 //
 //   node scripts/gitleaks.mjs staged          pre-commit: only what's staged

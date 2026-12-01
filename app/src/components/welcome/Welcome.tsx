@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Welcome screen: animated topo background, the hero lockup and pitch, and the base station's
 // start-up log. "Open base station" plays the loading screen, then opens /dashboard.
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Venue demo (/demo) fed live by the base-station decoder. Each test runs its own small stand-in for
 // serra-base (GET /events as SSE, GET /health, CORS open) and pushes packets shaped exactly like the
 // decoder's (base-station/README.md, "Output: event stream").
@@ -24,7 +27,7 @@ async function startDecoder() {
         JSON.stringify({
           version: 'test',
           run_id: 'abc123',
-          source: 'ble',
+          source: 'sim',
           scanner: 'up',
           uptime_s: 1,
           clients: clients.size,
@@ -96,7 +99,7 @@ test.afterEach(async () => {
 });
 
 test('three nodes reporting a whistle are located on the floor', async ({ page }) => {
-  await expect(page.locator('#venue-health')).toContainText('source ble');
+  await expect(page.locator('#venue-health')).toContainText('source sim');
   const ids = [0x1c4e, 0x2a10, 0x3b7f];
   const peaks = await levelsAt(page, 'X2');
   ids.forEach((id, i) => dec.alert(id, peaks[i]));

@@ -1,5 +1,7 @@
 /**
- * author: Tobias Halpern <62962933+TobiasH453@users.noreply.github.com>
+ * SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+ * Copyright (c) 2026 The Serra Authors. All rights reserved.
+ *
  * date: 2026-11-14
  * file: main.c
  *
@@ -35,7 +37,7 @@
  * PIN_SD - GPIO for the INMP441's SD (data) line
  * PIN_SCK - GPIO for the INMP441's SCK (bit clock) line
  *
- * docs/classifier-interface.md: SD -> GP2, SCK -> GP3, WS -> GP4. WS isn't set here:
+ * docs/archive/pico-2w/classifier-interface.md (legacy Pico wiring): SD -> GP2, SCK -> GP3, WS -> GP4. WS isn't set here:
  * mic_init() puts it on PIN_SCK + 1.
  */
 #define PIN_SD 2

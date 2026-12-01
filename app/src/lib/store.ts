@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Dashboard state (Zustand). Components subscribe to the slices they render; the canvas loops read
 // it with getState() every frame, so animation never re-renders React.
 //

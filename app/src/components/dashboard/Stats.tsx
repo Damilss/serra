@@ -1,5 +1,8 @@
 'use client';
 
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Stat tiles: latency of the last alert and alert counts are live; the rest are mock figures.
 
 import { useDashboard } from '@/lib/store';

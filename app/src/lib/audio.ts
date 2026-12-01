@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-Serra-Proprietary
+// Copyright (c) 2026 The Serra Authors. All rights reserved.
+
 // Alert chime: three sine notes through Web Audio (no audio files). Browsers only allow audio after a
 // user gesture, so ensureAudio() is called from click handlers.
 
