@@ -48,7 +48,7 @@ Serra is a search-and-rescue sensor network. Battery-powered nodes listen for a 
 | `docs/refs/` | Vendor documents, indexed in [`docs/refs/README.md`](docs/refs/README.md) with ID, revision, URL, SHA-256 and terms. Prefer a link; commit a PDF only if its terms allow it |
 | `docs/reports/` | Dated test reports, `docs/reports/<area>/YYYY-MM-DD-<topic>.md`. Conventions and a template in [`docs/reports/README.md`](docs/reports/README.md) |
 | `docs/archive/pico-2w/` | Frozen Pico 2 W / BLE prototype material. Don't edit |
-| `scripts/` | Setup helpers (`install-app-tooling.sh` today) |
+| `scripts/` | Setup helpers: `install-dev-tooling.sh`/`.ps1` (everyone), `install-app-tooling.sh` (app) |
 | `serra_brand/` | Brand assets |
 
 Adding a new top-level folder? Update the README's layout in the same PR.
@@ -68,6 +68,7 @@ You only need the toolchain for the part you're working on.
 ### Everyone
 
 - An editor with [EditorConfig](https://editorconfig.org) support. VS Code suggests the extensions in `.vscode/extensions.json`.
+- Git, **Git LFS** and `clang-format`: run `scripts/install-dev-tooling.sh` (macOS, apt-based Linux) or `powershell -ExecutionPolicy Bypass -File scripts\install-dev-tooling.ps1` (Windows). It also runs `git lfs install` and fetches any LFS files your clone is missing. To do it by hand:
 - **Git LFS**, installed **before** you clone or add files: `brew install git-lfs && git lfs install` (or your package manager). `.gitattributes` stores hardware binaries in LFS (the rule for the reference PDFs in `docs/refs/` is written but not enabled yet; see [`docs/refs/README.md`](docs/refs/README.md#git-lfs)); without Git LFS they go in as normal blobs.
 - `clang-format` if you'll touch C or C++ (`brew install clang-format` or `sudo apt install clang-format`).
 
