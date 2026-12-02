@@ -200,7 +200,7 @@ How and when to write a new one: [`docs/decisions/README.md`](docs/decisions/REA
 
 ## Quick start
 
-Each part has its own toolchain; you only need the one you work on. Full steps are in each folder's README and in [`CONTRIBUTING.md`](CONTRIBUTING.md#getting-set-up).
+Everyone needs git, Git LFS and clang-format: run `scripts/install-dev-tooling.sh` (macOS, Linux) or `scripts\install-dev-tooling.ps1` (Windows). Each part also has its own toolchain; you only need the one you work on. Full steps are in each folder's README and in [`CONTRIBUTING.md`](CONTRIBUTING.md#getting-set-up).
 
 ### App (laptop)
 
@@ -296,6 +296,8 @@ serra/
 │   ├── archive/pico-2w/       # frozen docs of the first prototype (v0.5.x)
 │   └── receiving-packets-on-laptop.md
 ├── scripts/
+│   ├── install-dev-tooling.sh # git, Git LFS, clang-format (everyone; .ps1 on Windows)
+│   ├── install-dev-tooling.ps1
 │   └── install-app-tooling.sh # Node, npm packages, Playwright, gitleaks, Docker, Supabase CLI
 ├── serra_brand/               # logos (SVG, PNG), brand kit PDF
 ├── .vscode/                   # recommended extensions, launch config
