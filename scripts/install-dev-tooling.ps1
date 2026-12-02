@@ -109,8 +109,10 @@ function Install-WingetPackage([string]$Id, [string]$Label) {
 function Add-LlvmToPath {
     if (-not (Test-Path (Join-Path $LlvmBin 'clang-format.exe'))) { return }
     $user = [Environment]::GetEnvironmentVariable('Path', 'User')
+    # @() keeps this an array even when the PATH has a single entry; a bare
+    # string would make `$entries + $LlvmBin` concatenate without a ';'.
     $entries = @()
-    if ($user) { $entries = $user -split ';' | Where-Object { $_ } }
+    if ($user) { $entries = @($user -split ';' | Where-Object { $_ }) }
     if ($entries -notcontains $LlvmBin) {
         Write-Notice "adding $LlvmBin to your user PATH"
         if ($DryRun) {
